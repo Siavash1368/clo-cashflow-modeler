@@ -1,0 +1,4 @@
+# Convenience entry point. pyproject.toml is the single source of truth.
+# Equivalent to: python -m pip install -e ".[dev]"
+# For every optional group (extraction, data, reporting) use: -e ".[all]"
+-e .[dev]

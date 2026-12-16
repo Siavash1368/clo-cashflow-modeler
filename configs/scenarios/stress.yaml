@@ -1,0 +1,21 @@
+# Stress scenario TEMPLATE. Values are null until chosen and justified in
+# docs/ASSUMPTIONS.md. Rates are annual decimals.
+# Schema: clo_modeler.data.config.ScenarioConfig
+schema_version: 1
+name: stress
+description: Elevated default / lower recovery stress (not yet selected).
+status: template
+cpr: null
+cdr: null
+recovery_rate: null
+recovery_lag_months: null
+reference_rate:
+  index: null
+  curve_source: null
+reinvestment:
+  price: null
+  spread_bps: null
+  term_years: null
+projection_start: null
+notes:
+  - Template only; stress calibration to be documented before use.

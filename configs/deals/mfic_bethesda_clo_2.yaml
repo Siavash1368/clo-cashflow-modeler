@@ -1,0 +1,53 @@
+# MFIC Bethesda CLO 2 LLC — deal configuration TEMPLATE
+#
+# RULES
+# - `value: null` means TBD. Populate only from the indenture (SRC-001) or another
+#   registered primary source, and record `source` + `section` for every value.
+# - `status: verified` requires a value AND a section reference (enforced by
+#   clo_modeler.data.config.Sourced).
+# - Values provided by the user but not yet checked against the document are
+#   `status: unverified`.
+# - Never store percentages: rates are decimals (0.0525), spreads in bps (150).
+#
+# Schema: clo_modeler.data.config.DealConfig
+
+schema_version: 1
+deal_id: mfic_bethesda_clo_2
+deal_name: MFIC Bethesda CLO 2 LLC
+status: under_development
+
+sources: [SRC-001, SRC-002, SRC-003]
+
+identity:
+  issuer:
+    value: MFIC Bethesda CLO 2 LLC
+    source: SRC-001
+    section: null
+    status: unverified
+    note: Name supplied in project brief; confirm against indenture cover page.
+  co_issuer:        { value: null, source: SRC-001, section: null, status: unverified }
+  trustee:          { value: null, source: SRC-001, section: null, status: unverified }
+  collateral_manager: { value: null, source: SRC-001, section: null, status: unverified }
+  governing_law:    { value: null, source: SRC-001, section: null, status: unverified }
+
+dates:
+  closing_date:
+    value: 2025-02-24
+    source: SRC-001
+    section: null
+    status: unverified
+    note: Date supplied in project brief; confirm "Closing Date" definition.
+  first_payment_date:       { value: null, source: SRC-001, section: null, status: unverified }
+  payment_frequency_months: { value: null, source: SRC-001, section: null, status: unverified }
+  reinvestment_period_end:  { value: null, source: SRC-001, section: null, status: unverified }
+  non_call_period_end:      { value: null, source: SRC-001, section: null, status: unverified }
+  stated_maturity:          { value: null, source: SRC-001, section: null, status: unverified }
+
+# Tranche ids are placeholders until the capital structure is read from the
+# indenture; class names, count and order must be replaced, not assumed.
+tranches: []
+
+coverage_tests: {}
+collateral_quality_tests: {}
+concentration_limits: {}
+fees: {}

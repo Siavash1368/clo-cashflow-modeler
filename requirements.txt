@@ -1,0 +1,4 @@
+# Convenience entry point. pyproject.toml is the single source of truth for
+# dependency versions; this file only installs the package (runtime deps).
+#   python -m pip install -r requirements.txt
+-e .
