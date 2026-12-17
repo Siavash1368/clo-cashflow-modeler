@@ -55,3 +55,9 @@ Thumbs.db
 desktop.ini
 .vscode/*.log
 .idea/
+
+# ---- Local PowerShell module cache created in the project folder
+Microsoft/
+
+# ---- Derived duplicates of committed CSV tapes
+data/synthetic/*.parquet

@@ -133,7 +133,6 @@ no_implicit_optional = true
 check_untyped_defs = true
 strict_equality = true
 
-# When untyped optional libraries (bs4, pymupdf, duckdb) are first imported, add:
-# [[tool.mypy.overrides]]
-# module = ["bs4.*", "fitz.*", "pymupdf.*", "duckdb.*"]
-# ignore_missing_imports = true
+[[tool.mypy.overrides]]
+module = ["scipy.*", "lxml.*", "bs4.*", "matplotlib.*", "pyarrow.*"]
+ignore_missing_imports = true

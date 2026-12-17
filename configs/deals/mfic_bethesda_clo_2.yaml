@@ -1,53 +1,316 @@
-# MFIC Bethesda CLO 2 LLC — deal configuration TEMPLATE
+# MFIC Bethesda CLO 2 LLC — TRANSACTION-SPECIFIC deal configuration
+#
+# Every contractual value below was read from the executed Indenture dated as of
+# February 24, 2025 (SRC-001, EDGAR exhibit 4.1 to the sponsor's 10-Q filed
+# 2025-05-12, accession 0000950170-25-069131; SHA-256 recorded in
+# docs/SOURCE_REGISTER.md) and cites the section where it appears.
 #
 # RULES
-# - `value: null` means TBD. Populate only from the indenture (SRC-001) or another
-#   registered primary source, and record `source` + `section` for every value.
-# - `status: verified` requires a value AND a section reference (enforced by
-#   clo_modeler.data.config.Sourced).
-# - Values provided by the user but not yet checked against the document are
-#   `status: unverified`.
-# - Never store percentages: rates are decimals (0.0525), spreads in bps (150).
+# - `status: verified` = read in the cited section of SRC-001 (enforced: needs a section).
+# - `status: assumption` = analyst modeling choice (docs/ASSUMPTIONS.md).
+# - Rates are decimals (0.0148), spreads in bps (148), ratios as decimals (1.371).
+# - Provisions that exist in the indenture but are NOT modeled are listed under
+#   `unresolved_provisions` with the treatment applied.
+# - The collateral portfolio is SYNTHETIC: the actual MFIC loan-level holdings and
+#   trustee reports are not public. See data/synthetic/README.md.
 #
-# Schema: clo_modeler.data.config.DealConfig
+# Schema: clo_modeler.data.config.DealConfig (schema_version 2)
 
-schema_version: 1
+schema_version: 2
 deal_id: mfic_bethesda_clo_2
 deal_name: MFIC Bethesda CLO 2 LLC
-status: under_development
-
-sources: [SRC-001, SRC-002, SRC-003]
+model_type: transaction_specific
+status: contract_verified_collateral_synthetic
+version: "1"
+sources: [SRC-001, SRC-002, SRC-003, SRC-004, SRC-005, SRC-006]
 
 identity:
-  issuer:
-    value: MFIC Bethesda CLO 2 LLC
-    source: SRC-001
-    section: null
-    status: unverified
-    note: Name supplied in project brief; confirm against indenture cover page.
-  co_issuer:        { value: null, source: SRC-001, section: null, status: unverified }
-  trustee:          { value: null, source: SRC-001, section: null, status: unverified }
-  collateral_manager: { value: null, source: SRC-001, section: null, status: unverified }
-  governing_law:    { value: null, source: SRC-001, section: null, status: unverified }
+  issuer:             {value: MFIC Bethesda CLO 2 LLC, source: SRC-001, section: "Cover page; preamble", status: verified}
+  trustee:            {value: Deutsche Bank National Trust Company, source: SRC-001, section: "Cover page; preamble", status: verified}
+  collateral_manager: {value: MidCap Financial Investment Corporation, source: SRC-005, section: "Cover page; Section 8(a)", status: verified}
+  transferor:         {value: MidCap Financial Investment Corporation, source: SRC-002, section: "Cover page", status: verified}
+  retention_holder:   {value: MFIC Bethesda CLO 2 Depositor LLC, source: SRC-002, section: "Cover page", status: verified}
+  initial_purchaser:  {value: Citigroup Global Markets Inc., source: SRC-004, section: "Addressee; Section 1", status: verified}
 
 dates:
-  closing_date:
-    value: 2025-02-24
-    source: SRC-001
-    section: null
-    status: unverified
-    note: Date supplied in project brief; confirm "Closing Date" definition.
-  first_payment_date:       { value: null, source: SRC-001, section: null, status: unverified }
-  payment_frequency_months: { value: null, source: SRC-001, section: null, status: unverified }
-  reinvestment_period_end:  { value: null, source: SRC-001, section: null, status: unverified }
-  non_call_period_end:      { value: null, source: SRC-001, section: null, status: unverified }
-  stated_maturity:          { value: null, source: SRC-001, section: null, status: unverified }
+  closing_date:                       {value: 2025-02-24, source: SRC-001, section: "§1.1 'Closing Date'", status: verified}
+  first_payment_date:                 {value: 2025-07-23, source: SRC-001, section: "§1.1 'Payment Date'", status: verified, note: "23rd of Jan/Apr/Jul/Oct commencing July 2025 (unadjusted)"}
+  payment_frequency_months:           {value: 3, source: SRC-001, section: "§1.1 'Payment Date'", status: verified}
+  payment_day:                        {value: 23, source: SRC-001, section: "§1.1 'Payment Date'", status: verified}
+  determination_offset_business_days: {value: 10, source: SRC-001, section: "§1.1 'Collection Period', 'Determination Date'", status: verified, note: "Collection Period ends at close of business on the tenth Business Day prior to the Payment Date"}
+  effective_date:                     {value: 2025-06-23, source: SRC-001, section: "§1.1 'Effective Date'", status: verified, note: "Earlier of June 23, 2025 and certification of the Target Initial Par Condition; latest date used"}
+  reinvestment_period_end:            {value: 2029-04-23, source: SRC-001, section: "§1.1 'Reinvestment Period' clause (i)", status: verified, note: "To and including the Payment Date in April 2029 (subject to early termination)"}
+  non_call_period_end:                {value: 2027-02-24, source: SRC-001, section: "§1.1 'Non-Call Period'", status: verified, note: "Non-Call Period runs to but excluding February 24, 2027"}
+  stated_maturity:                    {value: 2037-01-23, source: SRC-001, section: "§1.1 'Stated Maturity'; §2.3", status: verified, note: "Payment Date in January 2037 (secured notes); Subordinated Notes January 2125"}
 
-# Tranche ids are placeholders until the capital structure is read from the
-# indenture; class names, count and order must be replaced, not assumed.
-tranches: []
+tranches:
+  - tranche_id: A-1
+    priority_rank: 1
+    original_balance:     {value: 304500000, source: SRC-001, section: "§2.3 table", status: verified}
+    rate_type:            {value: floating, source: SRC-001, section: "§2.3 table", status: verified}
+    spread_bps:           {value: 148, source: SRC-001, section: "§2.3 table ('Benchmark + 1.48%')", status: verified}
+    is_deferrable:        {value: false, source: SRC-001, section: "§2.3 table ('Interest Deferrable: No')", status: verified}
+    day_count:            {value: ACT/360, source: SRC-001, section: "§2.7(g)", status: verified}
+    reference_rate_floor: {value: 0.0, source: SRC-001, section: "§1.1 'Benchmark' (no less than zero)", status: verified}
+    stated_maturity:      {value: 2037-01-23, source: SRC-001, section: "§2.3 table", status: verified}
+  - tranche_id: A-2
+    priority_rank: 2
+    original_balance:     {value: 21000000, source: SRC-001, section: "§2.3 table", status: verified}
+    rate_type:            {value: floating, source: SRC-001, section: "§2.3 table", status: verified}
+    spread_bps:           {value: 170, source: SRC-001, section: "§2.3 table ('Benchmark + 1.70%')", status: verified}
+    is_deferrable:        {value: false, source: SRC-001, section: "§2.3 table", status: verified}
+    day_count:            {value: ACT/360, source: SRC-001, section: "§2.7(g)", status: verified}
+    reference_rate_floor: {value: 0.0, source: SRC-001, section: "§1.1 'Benchmark'", status: verified}
+    stated_maturity:      {value: 2037-01-23, source: SRC-001, section: "§2.3 table", status: verified}
+  - tranche_id: B
+    priority_rank: 3
+    original_balance:     {value: 31500000, source: SRC-001, section: "§2.3 table", status: verified}
+    rate_type:            {value: floating, source: SRC-001, section: "§2.3 table", status: verified}
+    spread_bps:           {value: 185, source: SRC-001, section: "§2.3 table ('Benchmark + 1.85%')", status: verified}
+    is_deferrable:        {value: false, source: SRC-001, section: "§2.3 table", status: verified}
+    day_count:            {value: ACT/360, source: SRC-001, section: "§2.7(g)", status: verified}
+    reference_rate_floor: {value: 0.0, source: SRC-001, section: "§1.1 'Benchmark'", status: verified}
+    stated_maturity:      {value: 2037-01-23, source: SRC-001, section: "§2.3 table", status: verified}
+  - tranche_id: C
+    priority_rank: 4
+    original_balance:     {value: 42000000, source: SRC-001, section: "§2.3 table", status: verified}
+    rate_type:            {value: floating, source: SRC-001, section: "§2.3 table", status: verified}
+    spread_bps:           {value: 230, source: SRC-001, section: "§2.3 table ('Benchmark + 2.30%')", status: verified}
+    is_deferrable:        {value: true, source: SRC-001, section: "§2.3 table ('Interest Deferrable: Yes'); §2.7(a)", status: verified}
+    day_count:            {value: ACT/360, source: SRC-001, section: "§2.7(g)", status: verified}
+    reference_rate_floor: {value: 0.0, source: SRC-001, section: "§1.1 'Benchmark'", status: verified}
+    stated_maturity:      {value: 2037-01-23, source: SRC-001, section: "§2.3 table", status: verified}
+  - tranche_id: D
+    priority_rank: 5
+    original_balance:     {value: 31500000, source: SRC-001, section: "§2.3 table", status: verified}
+    rate_type:            {value: floating, source: SRC-001, section: "§2.3 table", status: verified}
+    spread_bps:           {value: 375, source: SRC-001, section: "§2.3 table ('Benchmark + 3.75%')", status: verified}
+    is_deferrable:        {value: true, source: SRC-001, section: "§2.3 table; §2.7(a)", status: verified, note: "SRC-003 (sponsor 10-K) labels Class D 'Senior Secured'; the indenture's 'Secured Deferrable' governs."}
+    day_count:            {value: ACT/360, source: SRC-001, section: "§2.7(g)", status: verified}
+    reference_rate_floor: {value: 0.0, source: SRC-001, section: "§1.1 'Benchmark'", status: verified}
+    stated_maturity:      {value: 2037-01-23, source: SRC-001, section: "§2.3 table", status: verified}
+  - tranche_id: SUB
+    priority_rank: 6
+    is_subordinated: true
+    original_balance:     {value: 99100000, source: SRC-001, section: "§2.3 table (Subordinated Notes)", status: verified}
+    stated_maturity:      {value: 2125-01-23, source: SRC-001, section: "§2.3 table", status: verified}
 
-coverage_tests: {}
+coverage_tests:
+  oc:
+    - name: Class A/B OC
+      group: A/B
+      tranche_id: B
+      classes: [A-1, A-2, B]
+      threshold: {value: 1.371, source: SRC-001, section: "§1.1 'Required Overcollateralization Ratio' (a)", status: verified}
+      first_test_period: 1
+    - name: Class C OC
+      group: C
+      tranche_id: C
+      classes: [A-1, A-2, B, C]
+      threshold: {value: 1.236, source: SRC-001, section: "§1.1 'Required Overcollateralization Ratio' (b)", status: verified}
+      first_test_period: 1
+    - name: Class D OC
+      group: D
+      tranche_id: D
+      classes: [A-1, A-2, B, C, D]
+      threshold: {value: 1.160, source: SRC-001, section: "§1.1 'Required Overcollateralization Ratio' (c)", status: verified}
+      first_test_period: 1
+  ic:
+    - name: Class A/B IC
+      group: A/B
+      tranche_id: B
+      classes: [A-1, A-2, B]
+      threshold: {value: 1.20, source: SRC-001, section: "§1.1 'Required Interest Coverage Ratio' (a); 'Interest Coverage Test' (from second Payment Date)", status: verified}
+      first_test_period: 2
+    - name: Class C IC
+      group: C
+      tranche_id: C
+      classes: [A-1, A-2, B, C]
+      threshold: {value: 1.15, source: SRC-001, section: "§1.1 'Required Interest Coverage Ratio' (b)", status: verified}
+      first_test_period: 2
+    - name: Class D IC
+      group: D
+      tranche_id: D
+      classes: [A-1, A-2, B, C, D]
+      threshold: {value: 1.10, source: SRC-001, section: "§1.1 'Required Interest Coverage Ratio' (c)", status: verified}
+      first_test_period: 2
+
+event_of_default:
+  tranche_id: A-1
+  threshold: {value: 1.025, source: SRC-001, section: "§5.1(g)", status: verified, note: "(Collateral Principal Amount + Market Value of Defaulted Obligations) / Class A-1"}
+
+fees:
+  admin_expense_cap_bps:          {value: 2.0, source: SRC-001, section: "§1.1 'Administrative Expense Cap' (a): 0.020% p.a. of Fee Basis Amount, ACT/360", status: verified}
+  admin_expense_cap_fixed_annual: {value: 200000, source: SRC-001, section: "§1.1 'Administrative Expense Cap' (b): U.S.$200,000 p.a., 30/360", status: verified}
+  senior_management_fee_bps:      {value: 0.0, source: SRC-001, section: "§1.1 'Collateral Management Fee' (i): 0.00% while MFIC is Collateral Manager", status: verified, note: "0.10% p.a. if MFIC is replaced (not modeled; see unresolved_provisions)"}
+
+collateral_terms:
+  ccc_excess_threshold:           {value: 0.175, source: SRC-001, section: "§1.1 'CCC Excess'", status: verified}
+  discount_threshold_high_rating: {value: 0.80, source: SRC-001, section: "§1.1 'Discount Obligation' (b)", status: verified}
+  discount_threshold_low_rating:  {value: 0.85, source: SRC-001, section: "§1.1 'Discount Obligation' (a)", status: verified}
+  defaulted_zero_after_years:     {value: 3.0, source: SRC-001, section: "§1.1 'Adjusted Collateral Principal Amount' first proviso", status: verified}
+  target_initial_par:             {value: 525000000, source: SRC-001, section: "§1.1 'Target Initial Par Amount'", status: verified}
+
+concentration_limits:
+  min_senior_secured:          {value: 0.96,  source: SRC-001, section: "§1.1 'Concentration Limitations' (i)(A)", status: verified}
+  max_second_lien_fllo:        {value: 0.04,  source: SRC-001, section: "§1.1 'Concentration Limitations' (ii)(A)", status: verified}
+  max_single_obligor:          {value: 0.025, source: SRC-001, section: "§1.1 'Concentration Limitations' (iii)", status: verified}
+  top_obligor_exception:       {value: 0.030, source: SRC-001, section: "§1.1 'Concentration Limitations' (iii) (up to five Obligors at 3.0%)", status: verified}
+  top_obligor_exception_count: {value: 5,     source: SRC-001, section: "§1.1 'Concentration Limitations' (iii)", status: verified}
+  max_ccc:                     {value: 0.175, source: SRC-001, section: "§1.1 'Concentration Limitations' (v)", status: verified}
+  max_fixed_rate:              {value: 0.05,  source: SRC-001, section: "§1.1 'Concentration Limitations' (vii)", status: verified}
+  max_non_us:                  {value: 0.125, source: SRC-001, section: "§1.1 'Concentration Limitations' (xii)", status: verified}
+  max_canada:                  {value: 0.125, source: SRC-001, section: "§1.1 'Concentration Limitations' (xii)", status: verified}
+  max_largest_industry:        {value: 0.20,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xiii)(x)", status: verified}
+  max_second_largest_industry: {value: 0.17,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xiii)(y)", status: verified}
+  max_third_largest_industry:  {value: 0.15,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xiii)(z)", status: verified}
+  max_single_industry:         {value: 0.12,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xiii)", status: verified}
+  max_discount_obligations:    {value: 0.10,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xv)", status: verified}
+  max_cov_lite:                {value: 0.10,  source: SRC-001, section: "§1.1 'Concentration Limitations' (xviii)", status: verified}
+
+# Collateral Quality Tests other than the WAL test are matrix / agency-model based
+# (Fitch Test Matrix, S&P CDO Monitor) and are recorded as unresolved below.
 collateral_quality_tests: {}
-concentration_limits: {}
-fees: {}
+
+wal_test_schedule:
+  source: SRC-001
+  section: "§1.1 'Weighted Average Life Test' table"
+  status: verified
+  note: "Keyed to the immediately preceding Payment Date (unadjusted dates)."
+  value:
+    - [2025-02-24, 8.00]
+    - [2025-07-23, 7.60]
+    - [2025-10-23, 7.35]
+    - [2026-01-23, 7.10]
+    - [2026-04-23, 6.85]
+    - [2026-07-23, 6.60]
+    - [2026-10-23, 6.35]
+    - [2027-01-23, 6.10]
+    - [2027-04-23, 5.85]
+    - [2027-07-23, 5.60]
+    - [2027-10-23, 5.35]
+    - [2028-01-23, 5.10]
+    - [2028-04-23, 4.85]
+    - [2028-07-23, 4.60]
+    - [2028-10-23, 4.35]
+    - [2029-01-23, 4.10]
+    - [2029-04-23, 3.85]
+    - [2029-07-23, 3.60]
+    - [2029-10-23, 3.35]
+    - [2030-01-23, 3.10]
+    - [2030-04-23, 2.85]
+    - [2030-07-23, 2.60]
+    - [2030-10-23, 2.35]
+    - [2031-01-23, 2.10]
+    - [2031-04-23, 1.85]
+    - [2031-07-23, 1.60]
+    - [2031-10-23, 1.35]
+    - [2032-01-23, 1.10]
+    - [2032-04-23, 0.85]
+    - [2032-07-23, 0.60]
+    - [2032-10-23, 0.35]
+    - [2033-01-23, 0.10]
+    - [2033-04-23, 0.00]
+
+note_payment_sequence:
+  source: SRC-001
+  section: "§1.1 'Note Payment Sequence' (i)-(vii)"
+  status: verified
+  value:
+    - [principal, A-1]
+    - [principal, A-2]
+    - [principal, B]
+    - [interest, C]
+    - [deferred, C]
+    - [principal, C]
+    - [interest, D]
+    - [deferred, D]
+    - [principal, D]
+
+waterfalls:
+  interest:   # Indenture §11.1(a)(i)
+    - {step_id: "I(A)(1)", description: "Taxes and governmental fees", category: taxes_and_fees, payee: taxes, source: SRC-001, section: "§11.1(a)(i)(A)(1)", status: verified}
+    - {step_id: "I(A)(2)", description: "Administrative Expenses up to the Administrative Expense Cap", category: administrative_expenses, payee: admin_capped, source: SRC-001, section: "§11.1(a)(i)(A)(2)", status: verified}
+    - {step_id: "I(B)", description: "Collateral Management Fee (0.00% while MFIC is manager)", category: management_fee, payee: senior_management_fee, source: SRC-001, section: "§11.1(a)(i)(B)", status: verified}
+    - {step_id: "I(C)", description: "Class A-1 interest (incl. defaulted interest)", category: note_interest, payee: A-1, source: SRC-001, section: "§11.1(a)(i)(C)", status: verified}
+    - {step_id: "I(D)", description: "Class A-2 interest", category: note_interest, payee: A-2, source: SRC-001, section: "§11.1(a)(i)(D)", status: verified}
+    - {step_id: "I(E)", description: "Class B interest", category: note_interest, payee: B, source: SRC-001, section: "§11.1(a)(i)(E)", status: verified}
+    - {step_id: "I(F)", description: "Class A/B Coverage Test cure via Note Payment Sequence", category: coverage_test_cure, condition: "coverage_fail:A/B", params: {group: A/B}, source: SRC-001, section: "§11.1(a)(i)(F)", status: verified}
+    - {step_id: "I(G)", description: "Class C interest (excl. Deferred Interest, incl. interest thereon)", category: note_interest, payee: C, source: SRC-001, section: "§11.1(a)(i)(G)", status: verified}
+    - {step_id: "I(H)", description: "Class C Coverage Test cure via Note Payment Sequence", category: coverage_test_cure, condition: "coverage_fail:C", params: {group: C}, source: SRC-001, section: "§11.1(a)(i)(H)", status: verified}
+    - {step_id: "I(I)", description: "Class C Deferred Interest", category: deferred_interest, payee: C, source: SRC-001, section: "§11.1(a)(i)(I)", status: verified}
+    - {step_id: "I(J)", description: "Class D interest (excl. Deferred Interest, incl. interest thereon)", category: note_interest, payee: D, source: SRC-001, section: "§11.1(a)(i)(J)", status: verified}
+    - {step_id: "I(K)", description: "Class D Coverage Test cure via Note Payment Sequence", category: coverage_test_cure, condition: "coverage_fail:D", params: {group: D}, source: SRC-001, section: "§11.1(a)(i)(K)", status: verified}
+    - {step_id: "I(L)", description: "Class D Deferred Interest", category: deferred_interest, payee: D, source: SRC-001, section: "§11.1(a)(i)(L)", status: verified}
+    - {step_id: "I(N)", description: "S&P rating-confirmation failure: Note Payment Sequence", category: other, condition: rating_confirmation_failure, source: SRC-001, section: "§11.1(a)(i)(N)", status: verified}
+    - {step_id: "I(O)", description: "Cumulative Deferred Management Fee (if requested)", category: management_fee, payee: cumulative_deferred_management_fee, source: SRC-001, section: "§11.1(a)(i)(O)", status: verified}
+    - {step_id: "I(P)", description: "Administrative Expenses above the cap", category: administrative_expenses, payee: admin_excess, source: SRC-001, section: "§11.1(a)(i)(P)", status: verified}
+    - {step_id: "I(Q)", description: "Supplemental Reserve Account at manager direction (Reinvestment Period)", category: reserve, payee: supplemental_reserve, condition: in_reinvestment_period, source: SRC-001, section: "§11.1(a)(i)(Q)", status: verified}
+    - {step_id: "I(R)", description: "Remaining Interest Proceeds to the Subordinated Notes", category: residual, payee: SUB, source: SRC-001, section: "§11.1(a)(i)(R)", status: verified}
+  principal:  # Indenture §11.1(a)(ii)
+    - {step_id: "P(A)-1", description: "Unpaid taxes (interest clause (A))", category: taxes_and_fees, payee: taxes, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(A)-2", description: "Unpaid capped Administrative Expenses (interest clause (A))", category: administrative_expenses, payee: admin_capped, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(A)-3", description: "Unpaid Collateral Management Fee (interest clause (B))", category: management_fee, payee: senior_management_fee, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(A)-4", description: "Unpaid Class A-1 interest (interest clause (C))", category: note_interest, payee: A-1, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(A)-5", description: "Unpaid Class A-2 interest (interest clause (D))", category: note_interest, payee: A-2, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(A)-6", description: "Unpaid Class B interest (interest clause (E))", category: note_interest, payee: B, source: SRC-001, section: "§11.1(a)(ii)(A)", status: verified}
+    - {step_id: "P(B)", description: "Class A/B Coverage Test cure (pro forma)", category: coverage_test_cure, condition: "coverage_fail:A/B", params: {group: A/B}, source: SRC-001, section: "§11.1(a)(ii)(B)", status: verified}
+    - {step_id: "P(C)", description: "Unpaid Class C interest, only if Class C is the Controlling Class", category: note_interest, payee: C, condition: "controlling_class:C", source: SRC-001, section: "§11.1(a)(ii)(C)", status: verified}
+    - {step_id: "P(D)", description: "Class C Coverage Test cure", category: coverage_test_cure, condition: "coverage_fail:C", params: {group: C}, source: SRC-001, section: "§11.1(a)(ii)(D)", status: verified}
+    - {step_id: "P(E)", description: "Class C Deferred Interest, only if Class C is the Controlling Class", category: deferred_interest, payee: C, condition: "controlling_class:C", source: SRC-001, section: "§11.1(a)(ii)(E)", status: verified}
+    - {step_id: "P(F)", description: "Unpaid Class D interest, only if Class D is the Controlling Class", category: note_interest, payee: D, condition: "controlling_class:D", source: SRC-001, section: "§11.1(a)(ii)(F)", status: verified}
+    - {step_id: "P(G)", description: "Class D Coverage Test cure", category: coverage_test_cure, condition: "coverage_fail:D", params: {group: D}, source: SRC-001, section: "§11.1(a)(ii)(G)", status: verified}
+    - {step_id: "P(H)", description: "Class D Deferred Interest, only if Class D is the Controlling Class", category: deferred_interest, payee: D, condition: "controlling_class:D", source: SRC-001, section: "§11.1(a)(ii)(H)", status: verified}
+    - {step_id: "P(I)", description: "S&P rating-confirmation failure", category: other, condition: rating_confirmation_failure, source: SRC-001, section: "§11.1(a)(ii)(I)", status: verified}
+    - {step_id: "P(J)", description: "Redemption Date: Note Payment Sequence", category: note_principal, condition: redemption_date, params: {sequence: true}, source: SRC-001, section: "§11.1(a)(ii)(J)", status: verified}
+    - {step_id: "P(K)", description: "Special Redemption Amount (manager election)", category: other, condition: special_redemption, source: SRC-001, section: "§11.1(a)(ii)(K)", status: verified}
+    - {step_id: "P(L)", description: "Reinvestment Period: purchase additional Collateral Obligations", category: reinvestment, condition: in_reinvestment_period, source: SRC-001, section: "§11.1(a)(ii)(L)", status: verified}
+    - {step_id: "P(M)", description: "After the Reinvestment Period: Note Payment Sequence", category: note_principal, condition: after_reinvestment_period, params: {sequence: true}, source: SRC-001, section: "§11.1(a)(ii)(M)", status: verified}
+    - {step_id: "P(N)", description: "After the Reinvestment Period: unpaid Cumulative Deferred Management Fee", category: management_fee, payee: cumulative_deferred_management_fee, condition: after_reinvestment_period, source: SRC-001, section: "§11.1(a)(ii)(N)", status: verified}
+    - {step_id: "P(O)", description: "After the Reinvestment Period: Administrative Expenses above the cap", category: administrative_expenses, payee: admin_excess, condition: after_reinvestment_period, source: SRC-001, section: "§11.1(a)(ii)(O)", status: verified}
+    - {step_id: "P(P)", description: "Remaining proceeds to the Subordinated Notes", category: residual, payee: SUB, source: SRC-001, section: "§11.1(a)(ii)(P)", status: verified}
+  enforcement:  # Indenture §11.1(a)(iii) — Stated Maturity, failed Optional Redemption, Enforcement Event
+    - {step_id: "E(A)(1)", description: "Taxes and governmental fees", category: taxes_and_fees, payee: taxes, source: SRC-001, section: "§11.1(a)(iii)(A)(1)", status: verified}
+    - {step_id: "E(A)(2)", description: "Administrative Expenses up to the cap", category: administrative_expenses, payee: admin_capped, source: SRC-001, section: "§11.1(a)(iii)(A)(2)", status: verified}
+    - {step_id: "E(B)", description: "Collateral Management Fee", category: management_fee, payee: senior_management_fee, source: SRC-001, section: "§11.1(a)(iii)(B)", status: verified}
+    - {step_id: "E(C)", description: "Class A-1 interest", category: note_interest, payee: A-1, source: SRC-001, section: "§11.1(a)(iii)(C)", status: verified}
+    - {step_id: "E(D)", description: "Class A-1 principal until paid in full", category: note_principal, payee: A-1, source: SRC-001, section: "§11.1(a)(iii)(D)", status: verified}
+    - {step_id: "E(E)", description: "Class A-2 interest", category: note_interest, payee: A-2, source: SRC-001, section: "§11.1(a)(iii)(E)", status: verified}
+    - {step_id: "E(F)", description: "Class A-2 principal until paid in full", category: note_principal, payee: A-2, source: SRC-001, section: "§11.1(a)(iii)(F)", status: verified}
+    - {step_id: "E(G)", description: "Class B interest", category: note_interest, payee: B, source: SRC-001, section: "§11.1(a)(iii)(G)", status: verified}
+    - {step_id: "E(H)", description: "Class B principal until paid in full", category: note_principal, payee: B, source: SRC-001, section: "§11.1(a)(iii)(H)", status: verified}
+    - {step_id: "E(I)", description: "Class C interest (excl. Deferred Interest)", category: note_interest, payee: C, source: SRC-001, section: "§11.1(a)(iii)(I)", status: verified}
+    - {step_id: "E(J)", description: "Class C Deferred Interest", category: deferred_interest, payee: C, source: SRC-001, section: "§11.1(a)(iii)(J)", status: verified}
+    - {step_id: "E(K)", description: "Class C principal until paid in full", category: note_principal, payee: C, source: SRC-001, section: "§11.1(a)(iii)(K)", status: verified}
+    - {step_id: "E(L)", description: "Class D interest (excl. Deferred Interest)", category: note_interest, payee: D, source: SRC-001, section: "§11.1(a)(iii)(L)", status: verified}
+    - {step_id: "E(M)", description: "Class D Deferred Interest", category: deferred_interest, payee: D, source: SRC-001, section: "§11.1(a)(iii)(M)", status: verified}
+    - {step_id: "E(N)", description: "Class D principal until paid in full", category: note_principal, payee: D, source: SRC-001, section: "§11.1(a)(iii)(N)", status: verified}
+    - {step_id: "E(O)", description: "Cumulative Deferred Management Fee", category: management_fee, payee: cumulative_deferred_management_fee, source: SRC-001, section: "§11.1(a)(iii)(O)", status: verified}
+    - {step_id: "E(P)", description: "Administrative Expenses above the cap", category: administrative_expenses, payee: admin_excess, source: SRC-001, section: "§11.1(a)(iii)(P)", status: verified}
+    - {step_id: "E(Q)", description: "Balance to the Subordinated Notes", category: residual, payee: SUB, source: SRC-001, section: "§11.1(a)(iii)(Q)", status: verified}
+
+unresolved_provisions:
+  - {provision: "Collateral portfolio and trustee reports", section: "n/a (not public)", treatment: "SYNTHETIC middle-market pool sized to the Target Initial Par Amount; no trustee-report reconciliation possible"}
+  - {provision: "Ramp-up to the Effective Date / Target Initial Par Condition", section: "§1.1 'Effective Date', §7.18", treatment: "pool assumed fully ramped at closing"}
+  - {provision: "Collateral Quality Tests (Fitch Test Matrix, S&P CDO Monitor, minimum spread/coupon/recovery tests)", section: "§1.1 'Collateral Quality Test'", treatment: "not evaluated as contractual tests; illustrative WAS/WARF/WARR reported; WAL test evaluated"}
+  - {provision: "Benchmark replacement / Fallback Rate", section: "§1.1 'Benchmark', 'Term SOFR Rate'", treatment: "3M Term SOFR projected by scenario throughout"}
+  - {provision: "First Interest Accrual Period split SOFR determination", section: "§2.3 footnote (2)", treatment: "single fixing for period 1"}
+  - {provision: "Administrative Expense Cap carry-forward proviso", section: "§1.1 'Administrative Expense Cap' proviso", treatment: "not modeled (cap without carry-forward; conservative)"}
+  - {provision: "Collateral Management Fee after manager replacement (0.10%) and Current/Cumulative Deferred Management Fee", section: "§1.1 'Collateral Management Fee'; §11.1(a)(i)(B),(O)", treatment: "MFIC assumed to remain manager (0.00%); deferred fee balance zero"}
+  - {provision: "S&P initial rating confirmation", section: "§11.1(a)(i)(N), (ii)(I)", treatment: "assumed confirmed (clauses skipped; raises if triggered)"}
+  - {provision: "Supplemental Reserve Account deposits", section: "§11.1(a)(i)(Q)", treatment: "manager direction is a scenario input (default 0)"}
+  - {provision: "Special Redemption", section: "§9.6; §11.1(a)(ii)(K)", treatment: "not elected"}
+  - {provision: "Refinancing, Re-Pricing, Partial Redemption by Class, Interim Payment Dates", section: "Article IX; §10.2(h)", treatment: "not modeled"}
+  - {provision: "Tax Redemption and Clean-Up Call Redemption", section: "§9.3; §9.9", treatment: "not modeled"}
+  - {provision: "Contributions and Permitted RIC Distributions", section: "§11.1(e),(f)", treatment: "not modeled"}
+  - {provision: "Deferring / Permitted Deferrable Obligations, Revolving and Delayed Drawdown Collateral Obligations, Participation Interests", section: "§1.1; §10.4", treatment: "absent from the synthetic pool"}
+  - {provision: "Agency recovery rates (S&P Recovery Amount, Fitch Recovery Rate)", section: "§1.1 'S&P Collateral Value', 'Fitch Collateral Value'; §7.18", treatment: "single loan-level recovery-rate input (synthetic)"}
+  - {provision: "Discount Obligation cure (30 days at >= 90%) and swap-purchase exception", section: "§1.1 'Discount Obligation' provisos", treatment: "not modeled"}
+  - {provision: "Grace periods for Events of Default", section: "§5.1(a)", treatment: "interest shortfall on a protected class on a Payment Date treated as an Event of Default"}
+  - {provision: "Investment Criteria and trading restrictions", section: "§12.1-§12.3", treatment: "observable eligibility + Concentration Limitations (maintain-or-improve) only"}
+  - {provision: "U.S. holiday calendar", section: "§1.1 'Business Day'", treatment: "weekend-only calendar"}
+
+collateral:
+  path: data/synthetic/mfic_synthetic_portfolio.csv
+  provenance: synthetic
+  description: "SYNTHETIC middle-market loan portfolio sized to the Target Initial Par Amount (U.S.$525,000,000); NOT the MFIC Bethesda CLO 2 holdings."

@@ -1,0 +1,198 @@
+# ILLUSTRATIVE CLO — fully specified, NOT a real transaction
+#
+# A generic broadly-syndicated-style CLO used to demonstrate every engine feature
+# (senior and subordinated management fees, five rated classes, three coverage
+# test groups) and for independent numerical validation. Every value is an
+# analyst ASSUMPTION chosen to resemble a typical post-2020 U.S. CLO 2.0
+# structure; none is taken from MFIC Bethesda CLO 2 or any other deal document.
+#
+# Schema: clo_modeler.data.config.DealConfig (schema_version 2)
+
+schema_version: 2
+deal_id: illustrative_bsl_clo
+deal_name: Illustrative BSL CLO (synthetic)
+model_type: illustrative
+status: illustrative
+version: "1"
+sources: [ILLUSTRATIVE]
+
+identity:
+  issuer: {value: Illustrative CLO Ltd. (fictional), source: ILLUSTRATIVE, section: "assumption", status: assumption}
+
+dates:
+  closing_date:                       {value: 2025-03-14, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  first_payment_date:                 {value: 2025-07-20, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  payment_frequency_months:           {value: 3, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  payment_day:                        {value: 20, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  determination_offset_business_days: {value: 8, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  reinvestment_period_end:            {value: 2030-04-22, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  non_call_period_end:                {value: 2027-04-20, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  stated_maturity:                    {value: 2038-04-20, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+tranches:
+  - tranche_id: A
+    priority_rank: 1
+    original_balance:     {value: 248000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    rate_type:            {value: floating, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    spread_bps:           {value: 130, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    is_deferrable:        {value: false, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    day_count:            {value: ACT/360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    reference_rate_floor: {value: 0.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  - tranche_id: B
+    priority_rank: 2
+    original_balance:     {value: 44000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    rate_type:            {value: floating, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    spread_bps:           {value: 180, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    is_deferrable:        {value: false, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    day_count:            {value: ACT/360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    reference_rate_floor: {value: 0.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  - tranche_id: C
+    priority_rank: 3
+    original_balance:     {value: 24000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    rate_type:            {value: floating, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    spread_bps:           {value: 230, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    is_deferrable:        {value: true, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    day_count:            {value: ACT/360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    reference_rate_floor: {value: 0.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  - tranche_id: D
+    priority_rank: 4
+    original_balance:     {value: 22000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    rate_type:            {value: floating, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    spread_bps:           {value: 360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    is_deferrable:        {value: true, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    day_count:            {value: ACT/360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    reference_rate_floor: {value: 0.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  - tranche_id: E
+    priority_rank: 5
+    original_balance:     {value: 16000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    rate_type:            {value: floating, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    spread_bps:           {value: 675, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    is_deferrable:        {value: true, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    day_count:            {value: ACT/360, source: ILLUSTRATIVE, section: assumption, status: assumption}
+    reference_rate_floor: {value: 0.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  - tranche_id: SUB
+    priority_rank: 6
+    is_subordinated: true
+    original_balance:     {value: 38000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+coverage_tests:
+  oc:
+    - {name: Class A/B OC, group: A/B, tranche_id: B, classes: [A, B], threshold: {value: 1.22, source: ILLUSTRATIVE, section: assumption, status: assumption}}
+    - {name: Class C OC, group: C, tranche_id: C, classes: [A, B, C], threshold: {value: 1.15, source: ILLUSTRATIVE, section: assumption, status: assumption}}
+    - {name: Class D OC, group: D, tranche_id: D, classes: [A, B, C, D], threshold: {value: 1.09, source: ILLUSTRATIVE, section: assumption, status: assumption}}
+    - {name: Class E OC, group: E, tranche_id: E, classes: [A, B, C, D, E], threshold: {value: 1.05, source: ILLUSTRATIVE, section: assumption, status: assumption}}
+  ic:
+    - {name: Class A/B IC, group: A/B, tranche_id: B, classes: [A, B], threshold: {value: 1.20, source: ILLUSTRATIVE, section: assumption, status: assumption}, first_test_period: 2}
+    - {name: Class C IC, group: C, tranche_id: C, classes: [A, B, C], threshold: {value: 1.15, source: ILLUSTRATIVE, section: assumption, status: assumption}, first_test_period: 2}
+    - {name: Class D IC, group: D, tranche_id: D, classes: [A, B, C, D], threshold: {value: 1.10, source: ILLUSTRATIVE, section: assumption, status: assumption}, first_test_period: 2}
+
+event_of_default:
+  tranche_id: A
+  threshold: {value: 1.025, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+fees:
+  admin_expense_cap_bps:           {value: 2.5, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  admin_expense_cap_fixed_annual:  {value: 250000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  senior_management_fee_bps:       {value: 15.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  subordinated_management_fee_bps: {value: 35.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+collateral_terms:
+  ccc_excess_threshold:           {value: 0.075, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  discount_threshold_high_rating: {value: 0.80, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  discount_threshold_low_rating:  {value: 0.85, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  defaulted_zero_after_years:     {value: 3.0, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  target_initial_par:             {value: 400000000, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+concentration_limits:
+  min_senior_secured:          {value: 0.90, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_single_obligor:          {value: 0.020, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_ccc:                     {value: 0.075, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_fixed_rate:              {value: 0.05, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_largest_industry:        {value: 0.15, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_single_industry:         {value: 0.12, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_cov_lite:                {value: 0.70, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+collateral_quality_tests:
+  min_was:  {value: 0.0330, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  max_warf: {value: 3100, source: ILLUSTRATIVE, section: assumption, status: assumption}
+  min_warr: {value: 0.44, source: ILLUSTRATIVE, section: assumption, status: assumption}
+
+note_payment_sequence:
+  source: ILLUSTRATIVE
+  section: assumption
+  status: assumption
+  value:
+    - [principal, A]
+    - [principal, B]
+    - [interest, C]
+    - [deferred, C]
+    - [principal, C]
+    - [interest, D]
+    - [deferred, D]
+    - [principal, D]
+    - [interest, E]
+    - [deferred, E]
+    - [principal, E]
+
+waterfalls:
+  interest:
+    - {step_id: "I1", description: "Taxes", category: taxes_and_fees, payee: taxes, section: assumption, status: assumption}
+    - {step_id: "I2", description: "Administrative expenses (capped)", category: administrative_expenses, payee: admin_capped, section: assumption, status: assumption}
+    - {step_id: "I3", description: "Senior management fee", category: management_fee, payee: senior_management_fee, section: assumption, status: assumption}
+    - {step_id: "I4", description: "Class A interest", category: note_interest, payee: A, section: assumption, status: assumption}
+    - {step_id: "I5", description: "Class B interest", category: note_interest, payee: B, section: assumption, status: assumption}
+    - {step_id: "I6", description: "Class A/B coverage cure", category: coverage_test_cure, condition: "coverage_fail:A/B", params: {group: A/B}, section: assumption, status: assumption}
+    - {step_id: "I7", description: "Class C interest", category: note_interest, payee: C, section: assumption, status: assumption}
+    - {step_id: "I8", description: "Class C coverage cure", category: coverage_test_cure, condition: "coverage_fail:C", params: {group: C}, section: assumption, status: assumption}
+    - {step_id: "I9", description: "Class C deferred interest", category: deferred_interest, payee: C, section: assumption, status: assumption}
+    - {step_id: "I10", description: "Class D interest", category: note_interest, payee: D, section: assumption, status: assumption}
+    - {step_id: "I11", description: "Class D coverage cure", category: coverage_test_cure, condition: "coverage_fail:D", params: {group: D}, section: assumption, status: assumption}
+    - {step_id: "I12", description: "Class D deferred interest", category: deferred_interest, payee: D, section: assumption, status: assumption}
+    - {step_id: "I13", description: "Class E interest", category: note_interest, payee: E, section: assumption, status: assumption}
+    - {step_id: "I14", description: "Class E OC cure", category: coverage_test_cure, condition: "coverage_fail:E", params: {group: E}, section: assumption, status: assumption}
+    - {step_id: "I15", description: "Class E deferred interest", category: deferred_interest, payee: E, section: assumption, status: assumption}
+    - {step_id: "I16", description: "Subordinated management fee", category: management_fee, payee: subordinated_management_fee, section: assumption, status: assumption}
+    - {step_id: "I17", description: "Administrative expenses above cap", category: administrative_expenses, payee: admin_excess, section: assumption, status: assumption}
+    - {step_id: "I18", description: "Residual to subordinated notes", category: residual, payee: SUB, section: assumption, status: assumption}
+  principal:
+    - {step_id: "P1", description: "Unpaid taxes", category: taxes_and_fees, payee: taxes, section: assumption, status: assumption}
+    - {step_id: "P2", description: "Unpaid capped administrative expenses", category: administrative_expenses, payee: admin_capped, section: assumption, status: assumption}
+    - {step_id: "P3", description: "Unpaid senior management fee", category: management_fee, payee: senior_management_fee, section: assumption, status: assumption}
+    - {step_id: "P4", description: "Unpaid Class A interest", category: note_interest, payee: A, section: assumption, status: assumption}
+    - {step_id: "P5", description: "Unpaid Class B interest", category: note_interest, payee: B, section: assumption, status: assumption}
+    - {step_id: "P6", description: "Class A/B coverage cure", category: coverage_test_cure, condition: "coverage_fail:A/B", params: {group: A/B}, section: assumption, status: assumption}
+    - {step_id: "P7", description: "Class C interest if Controlling Class", category: note_interest, payee: C, condition: "controlling_class:C", section: assumption, status: assumption}
+    - {step_id: "P8", description: "Class C coverage cure", category: coverage_test_cure, condition: "coverage_fail:C", params: {group: C}, section: assumption, status: assumption}
+    - {step_id: "P9", description: "Class D coverage cure", category: coverage_test_cure, condition: "coverage_fail:D", params: {group: D}, section: assumption, status: assumption}
+    - {step_id: "P10", description: "Class E coverage cure", category: coverage_test_cure, condition: "coverage_fail:E", params: {group: E}, section: assumption, status: assumption}
+    - {step_id: "P11", description: "Redemption Date: sequential paydown", category: note_principal, condition: redemption_date, params: {sequence: true}, section: assumption, status: assumption}
+    - {step_id: "P12", description: "Reinvestment during the Reinvestment Period", category: reinvestment, condition: in_reinvestment_period, section: assumption, status: assumption}
+    - {step_id: "P13", description: "After the Reinvestment Period: sequential paydown", category: note_principal, condition: after_reinvestment_period, params: {sequence: true}, section: assumption, status: assumption}
+    - {step_id: "P14", description: "Unpaid subordinated management fee", category: management_fee, payee: subordinated_management_fee, section: assumption, status: assumption}
+    - {step_id: "P15", description: "Administrative expenses above cap", category: administrative_expenses, payee: admin_excess, section: assumption, status: assumption}
+    - {step_id: "P16", description: "Residual to subordinated notes", category: residual, payee: SUB, section: assumption, status: assumption}
+  enforcement:
+    - {step_id: "E1", description: "Taxes", category: taxes_and_fees, payee: taxes, section: assumption, status: assumption}
+    - {step_id: "E2", description: "Administrative expenses (capped)", category: administrative_expenses, payee: admin_capped, section: assumption, status: assumption}
+    - {step_id: "E3", description: "Senior management fee", category: management_fee, payee: senior_management_fee, section: assumption, status: assumption}
+    - {step_id: "E4", description: "Class A interest", category: note_interest, payee: A, section: assumption, status: assumption}
+    - {step_id: "E5", description: "Class A principal", category: note_principal, payee: A, section: assumption, status: assumption}
+    - {step_id: "E6", description: "Class B interest", category: note_interest, payee: B, section: assumption, status: assumption}
+    - {step_id: "E7", description: "Class B principal", category: note_principal, payee: B, section: assumption, status: assumption}
+    - {step_id: "E8", description: "Class C interest", category: note_interest, payee: C, section: assumption, status: assumption}
+    - {step_id: "E9", description: "Class C deferred interest", category: deferred_interest, payee: C, section: assumption, status: assumption}
+    - {step_id: "E10", description: "Class C principal", category: note_principal, payee: C, section: assumption, status: assumption}
+    - {step_id: "E11", description: "Class D interest", category: note_interest, payee: D, section: assumption, status: assumption}
+    - {step_id: "E12", description: "Class D deferred interest", category: deferred_interest, payee: D, section: assumption, status: assumption}
+    - {step_id: "E13", description: "Class D principal", category: note_principal, payee: D, section: assumption, status: assumption}
+    - {step_id: "E14", description: "Class E interest", category: note_interest, payee: E, section: assumption, status: assumption}
+    - {step_id: "E15", description: "Class E deferred interest", category: deferred_interest, payee: E, section: assumption, status: assumption}
+    - {step_id: "E16", description: "Class E principal", category: note_principal, payee: E, section: assumption, status: assumption}
+    - {step_id: "E17", description: "Subordinated management fee", category: management_fee, payee: subordinated_management_fee, section: assumption, status: assumption}
+    - {step_id: "E18", description: "Administrative expenses above cap", category: administrative_expenses, payee: admin_excess, section: assumption, status: assumption}
+    - {step_id: "E19", description: "Residual to subordinated notes", category: residual, payee: SUB, section: assumption, status: assumption}
+
+collateral:
+  path: data/synthetic/illustrative_bsl_portfolio.csv
+  provenance: synthetic
+  description: "SYNTHETIC broadly syndicated loan portfolio (U.S.$400,000,000 target par)."

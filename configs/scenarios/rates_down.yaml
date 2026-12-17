@@ -1,0 +1,7 @@
+# RATES DOWN — 3M Term SOFR falls to 0.50% over four quarters (loan floors bind).
+schema_version: 2
+extends: base.yaml
+name: rates_down
+description: Falling rates — 3M Term SOFR ramps from 3.75% to 0.50% over 4 periods.
+reference_rate: {type: ramp, start: 0.0375, end: 0.005, periods: 4, floor: 0.0}
+tags: [rates]

@@ -1,0 +1,8 @@
+# LIFECYCLE TRANSITION — Reinvestment Period ends early (manager election,
+# Indenture §1.1 'Reinvestment Period' clause (iii)); principal then amortizes the notes.
+schema_version: 2
+extends: base.yaml
+name: early_rp_end
+description: Reinvestment Period terminated by manager election after the July 2026 Payment Date.
+lifecycle: {reinvestment_period_end_override: 2026-07-23}
+tags: [lifecycle]
