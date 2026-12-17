@@ -9,7 +9,12 @@ from typing import Any
 
 
 class EventType(StrEnum):
-    """Generic CLO lifecycle events. Triggers are defined by the indenture."""
+    """Generic CLO lifecycle events. Triggers are defined by the indenture.
+
+    A coverage-test failure (cash diversion) is *not* an Event of Default; the
+    MFIC Events of Default are listed in Indenture §5.1 (interest non-payment on
+    the senior classes, the §5.1(g) par test, insolvency, etc.).
+    """
 
     CLOSING = "closing"
     PAYMENT_DATE = "payment_date"
@@ -21,6 +26,9 @@ class EventType(StrEnum):
     ACCELERATION = "acceleration"
     OPTIONAL_REDEMPTION = "optional_redemption"
     REFINANCING = "refinancing"
+    COLLATERAL_PURCHASE = "collateral_purchase"
+    CASH_DIVERSION = "cash_diversion"
+    TERMINATION = "termination"
     STATED_MATURITY = "stated_maturity"
     OTHER = "other"
 

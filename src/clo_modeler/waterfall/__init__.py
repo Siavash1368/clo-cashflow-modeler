@@ -4,8 +4,14 @@ from clo_modeler.waterfall.priority import (
     EnforcementWaterfall,
     InterestWaterfall,
     PrincipalWaterfall,
+    execute_rules,
 )
-from clo_modeler.waterfall.rules import PaymentCategory, PaymentRule, WaterfallResult
+from clo_modeler.waterfall.rules import (
+    PaymentCategory,
+    PaymentRule,
+    WaterfallContext,
+    WaterfallResult,
+)
 
 __all__ = [
     "EnforcementWaterfall",
@@ -13,5 +19,7 @@ __all__ = [
     "PaymentCategory",
     "PaymentRule",
     "PrincipalWaterfall",
+    "WaterfallContext",
     "WaterfallResult",
+    "execute_rules",
 ]
