@@ -1,4 +1,10 @@
-"""Regression against sourced baselines — blocked: no authentic trustee report obtained."""
+"""Regression against sourced baselines.
+
+Trustee-report reconciliation is blocked: no authentic MFIC Bethesda CLO 2
+trustee report is public. The only external transaction-level data points
+(sponsor-reported note balances) are checked in
+tests/integration/test_engine_integration.py::test_public_balance_reference.
+"""
 
 from __future__ import annotations
 

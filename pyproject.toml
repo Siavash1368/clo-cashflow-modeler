@@ -68,6 +68,7 @@ clo_modeler = ["py.typed"]
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers", "--strict-config"]
 markers = [
     "infrastructure: verifies repository/package plumbing, not financial correctness",
@@ -110,7 +111,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "labs/*.py" = ["E402", "B018", "F401"]  # interactive cells: late imports, bare expressions, exploratory imports
 "notebooks/*.ipynb" = ["E402", "B018"]
-"tests/*" = ["N802"]
+"tests/*" = ["N802", "N806", "N814", "E501"]  # long literal fixtures and hand-calculation docstrings
 
 [tool.ruff.lint.isort]
 known-first-party = ["clo_modeler"]
