@@ -26,13 +26,16 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+          python -m pip install -e ".[dev,extraction,reporting,data]"
 
       - name: Ruff lint
         run: python -m ruff check .
 
       - name: Ruff format check
         run: python -m ruff format --check .
+
+      - name: Mypy
+        run: python -m mypy
 
       - name: Pytest
         run: python -m pytest --cov=clo_modeler --cov-report=term-missing

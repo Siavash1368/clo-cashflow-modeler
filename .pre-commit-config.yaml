@@ -12,6 +12,7 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        exclude: ^notebooks/
       - id: detect-private-key
       - id: mixed-line-ending
         args: ["--fix=lf"]
@@ -23,7 +24,5 @@ repos:
         args: ["--fix"]
       - id: ruff-format
 
-  - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.1
-    hooks:
-      - id: nbstripout
+# Notebooks are committed WITH outputs (executed evidence); regenerate them with
+# `python scripts/build_notebooks.py` instead of stripping. nbstripout removed deliberately.

@@ -1,11 +1,11 @@
-"""clo_modeler — document-driven CLO cash flow modeling (under development).
+"""clo_modeler — document-driven CLO cash flow modeling.
 
-Educational, independent portfolio project modeling MFIC Bethesda CLO 2 LLC.
-It is not affiliated with, and does not reproduce, any proprietary software.
+Independent portfolio project modeling MFIC Bethesda CLO 2 LLC from its public
+indenture (contract terms verified; collateral synthetic). It is not affiliated
+with, and does not reproduce, any proprietary software.
 
-Status: repository infrastructure only. Substantive financial methods raise
-:class:`clo_modeler.exceptions.FinancialLogicNotImplementedError` (a subclass of
-``NotImplementedError``) until they are implemented and validated.
+Entry points: ``python -m clo_modeler {run,demo,validate,extract}``;
+:class:`clo_modeler.engine.SimulationRunner`; ``engine.step(state, terms, scenario)``.
 
 Subpackages are imported explicitly by callers (``from clo_modeler.collateral
 import Loan``); nothing heavy is imported at package import time.
@@ -13,7 +13,7 @@ import Loan``); nothing heavy is imported at package import time.
 
 from __future__ import annotations
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"
 
 SUBPACKAGES: tuple[str, ...] = (
     "core",

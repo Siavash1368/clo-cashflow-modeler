@@ -1,66 +1,60 @@
 # %% [markdown]
-# # L01 — Transaction terms
+# # L01 — Transaction terms and provenance
 #
-# **Status:** NOT STARTED (roadmap Phase 1). Interactive laboratory: run cells with
-# VS Code "Run Cell" (Python Interactive Window). Classes are imported from
-# `clo_modeler`, never redefined here. Unfinished methods are NOT called
-# automatically — calls are left commented out.
-
-# %% [markdown]
-# ## 1. Financial intuition
-# A CLO is defined by its indenture: dates, note classes, tests and priorities.
-# Everything the model does must trace back to a clause. Terms are immutable;
-# what changes over time (balances, test results) is *state*, not terms.
-
-# %% [markdown]
-# ## 2. Contractual source provision
-# Indenture (SRC-001): cover page, Article I definitions ('Closing Date',
-# 'Payment Date', 'Reinvestment Period', 'Non-Call Period', 'Stated Maturity').
-# Record section numbers in docs/TRANSACTION_SPECIFICATION.md.
+# Interactive study lab (VS Code / PyCharm "Run Cell", or `python labs/L01_transaction_terms.py`).
+# Classes are imported from `clo_modeler`; nothing is redefined here. Every number
+# below is SYNTHETIC teaching data unless a section reference to the indenture is given.
 #
-# Indenture section reference: TBD
-
-# %% [markdown]
-# ## 3. Mathematical definition
-# No formula: this lab establishes the inputs every later formula uses.
-# Ordering constraint checked structurally: closing < first payment < maturity.
+# ## 1. Concept
+# DealTerms is the immutable contract: dates, classes, tests, fees and the Priority of
+# Payments as data. Every populated value carries a SourceReference; missing values are None
+# and `require()` refuses to use them.
 #
-# Confirm every formula against the indenture definition before implementing.
+# ## 2. Class under study
+# `clo_modeler.core.terms.DealTerms`, `clo_modeler.core.provenance.SourceReference`,
+# `clo_modeler.data.config.DealConfig` (Pydantic) -> `DealTerms.from_config`.
+#
+# ## 3. Attributes and methods
+# closing_date, payment_dates(), determination_date(), tranches, oc_tests, ic_tests,
+# fees, interest_rules, note_payment_sequence, sources, unresolved_provisions, require(),
+# execution_issues(), amend().
+#
+# ## 4. Formulas
+# Payment Date_k = BusinessDayAdjust(first + 3k months, day 23)
+# Determination Date = Payment Date - 10 Business Days (MFIC §1.1 'Collection Period')
 
-# %% 4. Import the relevant class
+# %% 5. Numerical example — inputs
+from datetime import date
 from pathlib import Path
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "pyproject.toml").is_file())
+from clo_modeler.core import DealTerms
+from clo_modeler.data.config import load_deal_config
+config = load_deal_config(ROOT / "configs/deals/mfic_bethesda_clo_2.yaml")
 
-from clo_modeler.core import DealTerms, SourceReference, VerificationStatus
-from clo_modeler.data import load_deal_config
+# %% 6. Demonstration — run the implemented methods
+terms = DealTerms.from_config(config)
+dates = terms.payment_dates()
+print(terms.issuer_name, terms.closing_date, "->", terms.stated_maturity)
+print("first payment dates:", dates[:3], "determination:", terms.determination_date(dates[0]))
+print("A-1 spread source:", terms.tranche("A-1").sources["spread_bps"].label())
 
-# %% 5. Examine attributes and interfaces
-cfg = load_deal_config(Path("configs/deals/mfic_bethesda_clo_2.yaml"))
-print(cfg.deal_name)
-print("TBD fields:", len(cfg.tbd_fields()))
-cfg.tbd_fields()[:10]
-
-# %% 6. Worked numerical example (placeholder)
-# TODO: build a small hand-checkable example (synthetic numbers, clearly labelled).
-# Expected result computed independently: TBD
-
-# %% 7. Method implementation exercise (placeholder)
-# Exercise: DealTerms.from_config(cfg)  ->  implement in src/clo_modeler/core/terms.py
-# After implementing, call it here. Left commented to avoid running unfinished code:
-# result = ...
-
-# %% 8. Independent validation (placeholder)
-# Re-read each populated field against the indenture; confirm every value
-# has a section reference (ContractualValidator.check_source_coverage, Phase 8).
+# %% 7. Expected output — independent check (fails loudly if the engine disagrees)
+assert dates[0] == date(2025, 7, 23)
+assert terms.determination_date(dates[0]) == date(2025, 7, 9)
+assert sum(t.original_balance for t in terms.tranches) == 529_600_000
+assert terms.execution_issues() == []
+print("L01: all checks passed")
 
 # %% [markdown]
-# ## 9. Interview questions
-# 1. What is the difference between the Reinvestment Period and the Non-Call Period?
-# 2. Why separate immutable deal terms from mutable transaction state?
-# 3. How would you handle a refinancing that changes a tranche spread?
-
-# %% [markdown]
-# ## 10. Learning notes
-# - Date:
-# - What I learned:
-# - Open questions:
-# - Copy durable notes to docs/LEARNING_LOG.md.
+# ## 8. Explanation
+# The configuration is converted field by field: Pydantic `Sourced` wrappers never reach the
+# engine. `execution_issues()` would list any clause lacking a verified section.
+#
+# ## 9. Source code
+# src/clo_modeler/core/terms.py, src/clo_modeler/data/config.py (build_domain_terms),
+# configs/deals/mfic_bethesda_clo_2.yaml
+#
+# ## 10. Exercises
+# 1. Amend the Reinvestment Period end with `terms.amend(...)` and confirm the original is unchanged.
+# 2. Delete a section in a copy of the YAML and observe the executability check.
+# 3. Why is 2027-01-25 (not 01-23) in the schedule?

@@ -1,59 +1,55 @@
 # %% [markdown]
-# # L04 — Tranche
+# # L04 — Tranches, interest, deferral and the Note Payment Sequence
 #
-# **Status:** NOT STARTED (roadmap Phase 3). Interactive laboratory: run cells with
-# VS Code "Run Cell" (Python Interactive Window). Classes are imported from
-# `clo_modeler`, never redefined here. Unfinished methods are NOT called
-# automatically — calls are left commented out.
-
-# %% [markdown]
-# ## 1. Financial intuition
-# Notes are paid sequentially by seniority. Junior classes may defer interest
-# (PIK) without an Event of Default; senior classes generally may not.
-
-# %% [markdown]
-# ## 2. Contractual source provision
-# Indenture: Note Interest Rate, interest accrual, deferral provisions, capital structure table.
+# Interactive study lab (VS Code / PyCharm "Run Cell", or `python labs/L04_tranche.py`).
+# Classes are imported from `clo_modeler`; nothing is redefined here. Every number
+# below is SYNTHETIC teaching data unless a section reference to the indenture is given.
 #
-# Indenture section reference: TBD
-
-# %% [markdown]
-# ## 3. Mathematical definition
-# interest_due = balance x (ref_rate + spread_bps/10_000) x year_fraction
-# balance_t+1 = balance_t - principal_paid + capitalised_interest
+# ## 1. Concept
+# Each class accrues interest on its balance; deferrable classes capitalise unpaid interest;
+# principal is paid in the Note Payment Sequence.
 #
-# Confirm every formula against the indenture definition before implementing.
+# ## 2. Class under study
+# `Tranche` (TrancheTerms + TrancheState), `CapitalStructure`, `apply_note_payment_sequence`.
+#
+# ## 3. Attributes and methods
+# interest_rate(), accrue_interest(), record_interest_due(), pay_interest(), defer_interest(),
+# pay_deferred_interest(), pay_principal(), bond_factor(); controlling_class().
+#
+# ## 4. Formulas
+# I_j = (B_j + S_j) x (max(r, 0) + s_j) x days/360  (MFIC §2.7(a),(g))
 
-# %% 4. Import the relevant class
-from clo_modeler.liabilities import CapitalStructure, Tranche, TrancheState, TrancheTerms
+# %% 5. Numerical example — inputs
+from datetime import date
+from clo_modeler.core import DayCountConvention as DC
+from clo_modeler.liabilities import CapitalStructure, Tranche, TrancheTerms, apply_note_payment_sequence
+a = Tranche(TrancheTerms("A", 1, 80e6, spread_bps=100, day_count=DC.ACT_360, is_deferrable=False, reference_rate_floor=0.0))
+b = Tranche(TrancheTerms("B", 2, 10e6, spread_bps=200, day_count=DC.ACT_360, is_deferrable=True, reference_rate_floor=0.0))
+cs = CapitalStructure([a, b])
 
-# %% 5. Examine attributes and interfaces
-# SYNTHETIC placeholder classes — the real classes come from the indenture.
-senior = Tranche(TrancheTerms("SYN-SENIOR", priority_rank=1), TrancheState(current_balance=100.0))
-junior = Tranche(TrancheTerms("SYN-JUNIOR", priority_rank=2), TrancheState(current_balance=20.0))
-cs = CapitalStructure([junior, senior])
-cs, cs.senior_to_or_pari("SYN-JUNIOR")
+# %% 6. Demonstration — run the implemented methods
+due_b = b.accrue_interest(date(2025, 1, 1), date(2025, 4, 1), 0.03)
+b.record_interest_due(due_b)
+b.pay_interest(100_000)
+deferred = b.defer_interest()
+unused, payments = apply_note_payment_sequence(cs, [("principal", "A"), ("interest", "B"), ("deferred", "B"), ("principal", "B")], 81e6)
+print(f"B due {due_b:,.0f}, deferred {deferred:,.0f}", payments, "controlling:", cs.controlling_class())
 
-# %% 6. Worked numerical example (placeholder)
-# TODO: build a small hand-checkable example (synthetic numbers, clearly labelled).
-# Expected result computed independently: TBD
-
-# %% 7. Method implementation exercise (placeholder)
-# Exercise: Implement Tranche.accrue_interest, pay_interest and pay_principal.
-# After implementing, call it here. Left commented to avoid running unfinished code:
-# result = ...
-
-# %% 8. Independent validation (placeholder)
-# Roll-forward of balances must tie (FinancialValidator.check_tranche_balances).
+# %% 7. Expected output — independent check (fails loudly if the engine disagrees)
+assert abs(due_b - 125_000) < 1e-6 and abs(deferred - 25_000) < 1e-6
+assert payments[0] == ("principal", "A", 80e6) and payments[1] == ("deferred", "B", 25_000)
+assert cs.controlling_class() == "B"
+print("L04: all checks passed")
 
 # %% [markdown]
-# ## 9. Interview questions
-# 1. What is deferred interest and which classes can defer?
-# 2. Why is interest typically ACT/360 for floating-rate notes?
-
-# %% [markdown]
-# ## 10. Learning notes
-# - Date:
-# - What I learned:
-# - Open questions:
-# - Copy durable notes to docs/LEARNING_LOG.md.
+# ## 8. Explanation
+# Deferred Interest is capitalised into the balance, so it is in the OC denominator and bears
+# interest; the Note Payment Sequence repays it before Class B principal.
+#
+# ## 9. Source code
+# src/clo_modeler/liabilities/tranche.py, capital_structure.py, payment_sequence.py
+#
+# ## 10. Exercises
+# 1. Try `defer_interest()` on class A — why does it raise?
+# 2. Compute B's next-period interest on 10,025,000.
+# 3. What changes once A is fully repaid (controlling class)?

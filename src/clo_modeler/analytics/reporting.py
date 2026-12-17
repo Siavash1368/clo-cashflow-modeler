@@ -420,6 +420,9 @@ class ReportGenerator:
         ):
             table[col] = table[col].map(lambda v: f"{v / 1e6:,.1f}m")
         table["cumulative_default_pct"] = table["cumulative_default_pct"].map(lambda v: f"{v:.1%}")
+        table["first_coverage_failure_period"] = table["first_coverage_failure_period"].map(
+            lambda v: "" if pd.isna(v) else str(int(v))
+        )
         return table
 
     def _markdown(

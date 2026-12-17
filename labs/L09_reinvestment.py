@@ -1,54 +1,55 @@
 # %% [markdown]
-# # L09 — Reinvestment
+# # L09 — Reinvestment and lifecycle
 #
-# **Status:** NOT STARTED (roadmap Phase 6). Interactive laboratory: run cells with
-# VS Code "Run Cell" (Python Interactive Window). Classes are imported from
-# `clo_modeler`, never redefined here. Unfinished methods are NOT called
-# automatically — calls are left commented out.
-
-# %% [markdown]
-# ## 1. Financial intuition
-# During the reinvestment period the manager recycles principal into new loans
-# subject to eligibility and quality tests, extending the deal's life.
-
-# %% [markdown]
-# ## 2. Contractual source provision
-# Indenture: 'Reinvestment Period', Reinvestment Criteria, post-reinvestment trading restrictions.
+# Interactive study lab (VS Code / PyCharm "Run Cell", or `python labs/L09_reinvestment.py`).
+# Classes are imported from `clo_modeler`; nothing is redefined here. Every number
+# below is SYNTHETIC teaching data unless a section reference to the indenture is given.
 #
-# Indenture section reference: TBD
-
-# %% [markdown]
-# ## 3. Mathematical definition
-# new_par = cash / purchase_price
+# ## 1. Concept
+# During the Reinvestment Period principal buys new collateral subject to eligibility and
+# concentration tests; the period ends on a fixed date or earlier (acceleration, manager election).
 #
-# Confirm every formula against the indenture definition before implementing.
+# ## 2. Class under study
+# `ReinvestmentManager`, `TransactionEvent`.
+#
+# ## 3. Attributes and methods
+# is_reinvestment_period(), build_candidate(), evaluate_purchase(), reinvest().
+#
+# ## 4. Formulas
+# par purchased = cash / price  (price < 1 creates par)
 
-# %% 4. Import the relevant class
-from clo_modeler.lifecycle import EventType, ReinvestmentManager, TransactionEvent
+# %% 5. Numerical example — inputs
+import sys
+from pathlib import Path
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "pyproject.toml").is_file())
+sys.path.insert(0, str(ROOT))  # makes the shared tiny test deal (tests/conftest.py) importable
+from datetime import date
+from tests.conftest import make_loan, make_scenario, make_state, make_tiny_terms
+from clo_modeler.collateral import CollateralPool
+from clo_modeler.lifecycle import ReinvestmentManager
+terms = make_tiny_terms()
+state = make_state(terms, CollateralPool([make_loan("L1", 90e6)]))
+mgr = ReinvestmentManager(terms, lot_fraction=0.01)
 
-# %% 5. Examine attributes and interfaces
-list(EventType)
+# %% 6. Demonstration — run the implemented methods
+print("in RP on 2025-04-01:", mgr.is_reinvestment_period(date(2025, 4, 1), state))
+print("in RP on 2025-10-01:", mgr.is_reinvestment_period(date(2025, 10, 1), state))
+spent = mgr.reinvest(5e6, state, make_scenario(reinvestment_price=0.98), date(2025, 4, 1))
+print(f"spent {spent:,.0f}, pool par {state.pool.calculate_par_balance():,.0f}, loans {len(state.pool)}")
 
-# %% 6. Worked numerical example (placeholder)
-# TODO: build a small hand-checkable example (synthetic numbers, clearly labelled).
-# Expected result computed independently: TBD
-
-# %% 7. Method implementation exercise (placeholder)
-# Exercise: Implement ReinvestmentManager.is_reinvestment_period, evaluate_purchase, reinvest.
-# After implementing, call it here. Left commented to avoid running unfinished code:
-# result = ...
-
-# %% 8. Independent validation (placeholder)
-# Par purchased x price == cash used; tests pro forma pass.
+# %% 7. Expected output — independent check (fails loudly if the engine disagrees)
+assert mgr.is_reinvestment_period(date(2025, 7, 1), state)       # inclusive end date
+assert not mgr.is_reinvestment_period(date(2025, 7, 2), state)
+assert abs(state.pool.calculate_par_balance() - (90e6 + 5e6 / 0.98)) < 1e-3
+print("L09: all checks passed")
 
 # %% [markdown]
-# ## 9. Interview questions
-# 1. What can end the reinvestment period early?
-# 2. How do reinvestment price assumptions affect equity returns?
-
-# %% [markdown]
-# ## 10. Learning notes
-# - Date:
-# - What I learned:
-# - Open questions:
-# - Copy durable notes to docs/LEARNING_LOG.md.
+# ## 8. Explanation
+# Lots are capped at 1% of target par so each synthetic obligor stays inside obligor limits.
+#
+# ## 9. Source code
+# src/clo_modeler/lifecycle/reinvestment.py, events.py
+#
+# ## 10. Exercises
+# 1. Run configs/scenarios/early_rp_end.yaml and find the first A-1 paydown.
+# 2. What does acceleration do to the Reinvestment Period (§1.1 clause (ii))?
