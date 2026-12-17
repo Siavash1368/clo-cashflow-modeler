@@ -1,0 +1,7 @@
+# high_prepay — analytical assumption layered on base.yaml.
+schema_version: 2
+extends: base.yaml
+name: high_prepay
+description: "Elevated prepayment — 30% CPR."
+cpr: 0.30
+tags: [prepayment]

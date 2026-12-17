@@ -1,0 +1,8 @@
+# OPTIONAL REDEMPTION — Majority of Subordinated Notes directs a redemption in whole
+# on the first Payment Date after the Non-Call Period (assumption; §9.2(a)(i)).
+schema_version: 2
+extends: base.yaml
+name: optional_call
+description: Optional Redemption in whole on the first Payment Date on/after 2027-04-01.
+lifecycle: {optional_redemption_date: 2027-04-01}
+tags: [lifecycle]

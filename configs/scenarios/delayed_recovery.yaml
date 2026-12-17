@@ -1,0 +1,7 @@
+# delayed_recovery — analytical assumption layered on base.yaml.
+schema_version: 2
+extends: base.yaml
+name: delayed_recovery
+description: "Delayed recovery — 18-month recovery lag."
+recovery_lag_months: 18
+tags: [stress,credit]

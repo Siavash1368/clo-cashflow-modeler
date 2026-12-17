@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clo-cashflow-modeler"
-version = "0.0.1"
-description = "Document-driven CLO cash flow modeling and data management (educational, under development)."
+version = "0.1.0"
+description = "Document-driven CLO cash flow modeling, waterfall simulation, extraction and validation (portfolio project)."
 readme = "README.md"
 requires-python = ">=3.11"
 # License intentionally omitted: the license decision is open (see LICENSE).
 authors = [{ name = "Project author" }]
 keywords = ["clo", "structured-finance", "securitization", "cash-flow", "waterfall"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Financial and Insurance Industry",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
@@ -38,6 +38,7 @@ extraction = [
 data = [
     "duckdb>=1.0",
     "openpyxl>=3.1",
+    "pyarrow>=15.0",
 ]
 # Charts and report output (Phase 10).
 reporting = [
@@ -68,6 +69,7 @@ clo_modeler = ["py.typed"]
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers", "--strict-config"]
 markers = [
     "infrastructure: verifies repository/package plumbing, not financial correctness",
@@ -85,7 +87,6 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
-# No fail_under threshold yet: financial logic is intentionally unimplemented.
 exclude_also = [
     "if TYPE_CHECKING:",
     "raise NotImplementedError",
@@ -108,15 +109,18 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"labs/*.py" = ["E402", "B018", "F401"]  # interactive cells: late imports, bare expressions, exploratory imports
-"notebooks/*.ipynb" = ["E402", "B018"]
-"tests/*" = ["N802"]
+# Teaching material (interactive cells, generated notebooks): readability over import ordering.
+"labs/*.py" = ["E402", "B018", "F401", "I001", "E501", "N814", "E731"]
+"scripts/build_notebooks.py" = ["E501"]  # embeds notebook cell source verbatim
+"notebooks/*.ipynb" = ["E401", "E402", "B018", "B007", "F401", "I001", "E501", "E702", "N814", "E712", "E731", "SIM"]
+"tests/*" = ["N802", "N806", "N814", "E501"]  # long literal fixtures and hand-calculation docstrings
 
 [tool.ruff.lint.isort]
 known-first-party = ["clo_modeler"]
 
 [tool.ruff.format]
 quote-style = "double"
+exclude = ["labs/*", "notebooks/*"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
@@ -133,7 +137,6 @@ no_implicit_optional = true
 check_untyped_defs = true
 strict_equality = true
 
-# When untyped optional libraries (bs4, pymupdf, duckdb) are first imported, add:
-# [[tool.mypy.overrides]]
-# module = ["bs4.*", "fitz.*", "pymupdf.*", "duckdb.*"]
-# ignore_missing_imports = true
+[[tool.mypy.overrides]]
+module = ["scipy.*", "lxml.*", "bs4.*", "matplotlib.*", "pyarrow.*"]
+ignore_missing_imports = true

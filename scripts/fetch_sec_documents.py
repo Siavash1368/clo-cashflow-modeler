@@ -39,6 +39,18 @@ DOCUMENTS = {
         "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/R26.htm",
         "data/raw/collateral/SRC-003_R26.htm",
     ),
+    "SRC-004": (
+        "https://www.sec.gov/Archives/edgar/data/1278752/000095017025069131/mfic-ex10_1.htm",
+        "data/raw/offering_documents/SRC-004_mfic-ex10_1.htm",
+    ),
+    "SRC-005": (
+        "https://www.sec.gov/Archives/edgar/data/1278752/000095017025069131/mfic-ex10_2.htm",
+        "data/raw/offering_documents/SRC-005_mfic-ex10_2.htm",
+    ),
+    "SRC-006": (
+        "https://www.sec.gov/Archives/edgar/data/1278752/000119312526447829/mfic-20260930.htm",
+        "data/raw/sponsor_filings/SRC-006_mfic-20260930.htm",
+    ),
 }
 
 

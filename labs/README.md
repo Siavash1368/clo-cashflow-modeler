@@ -1,25 +1,23 @@
-# Interactive laboratories
+# Study labs (L01–L10)
 
-Python files using VS Code `# %%` cells. Open one, then *Run Cell* (Shift+Enter) to send
-cells to the Python Interactive Window. The working directory is the repository root
-(`jupyter.notebookFileRoot`).
+Python files with `# %%` cells (VS Code / PyCharm "Run Cell"), also runnable as scripts:
+`python labs/L05_coverage_tests.py`. Each lab has ten sections — concept, class under study,
+attributes and methods, formulas, numerical example, demonstration, expected output
+(self-checking assertions), explanation, source code, exercises — and prints
+`all checks passed` when the engine agrees with the independent expectation.
 
-Each lab has ten sections: financial intuition, contractual source, mathematical
-definition, import, interface exploration, worked example, implementation exercise,
-independent validation, interview questions and learning notes.
+| Lab | Topic |
+|---|---|
+| L01 | Transaction terms and provenance |
+| L02 | Corporate loan cash flows |
+| L03 | Collateral pool and portfolio metrics |
+| L04 | Tranches, deferral, Note Payment Sequence |
+| L05 | OC/IC tests and cure amounts |
+| L06 | Concentration limitations and eligibility |
+| L07 | Interest Priority of Payments |
+| L08 | Principal Priority of Payments and enforcement |
+| L09 | Reinvestment and lifecycle |
+| L10 | Integrated engine and validation |
 
-Labs import classes from `clo_modeler`; they never redefine them. Calls to unfinished
-methods are commented out so running a whole lab never triggers placeholder code.
-
-| Lab | Component | Phase |
-|---|---|---|
-| L01 | Transaction terms | 1 |
-| L02 | Loan | 2 |
-| L03 | Collateral pool | 2 |
-| L04 | Tranche | 3 |
-| L05 | Coverage tests | 4 |
-| L06 | Compliance | 4 |
-| L07 | Interest waterfall | 5 |
-| L08 | Principal waterfall | 5 |
-| L09 | Reinvestment | 6 |
-| L10 | Integrated engine | 7 |
+Labs import classes from `clo_modeler`; they never redefine them. L07–L09 reuse the tiny
+hand-computable deal from `tests/conftest.py`. Study companion: `docs/CLO_MODEL_DEVELOPMENT_HANDBOOK.md`.

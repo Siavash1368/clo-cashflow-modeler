@@ -1,0 +1,7 @@
+# RATES UP — +200 bp parallel shift of 3M Term SOFR (assumption).
+schema_version: 2
+extends: base.yaml
+name: rates_up
+description: Rising rates — 3M Term SOFR +200 bp (5.75% flat).
+reference_rate: {type: flat, level: 0.0375, shift: 0.02}
+tags: [rates]

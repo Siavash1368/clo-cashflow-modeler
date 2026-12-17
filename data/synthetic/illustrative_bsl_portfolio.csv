@@ -1,0 +1,261 @@
+loan_id,obligor,industry,country,lien,rate_type,spread_bps,fixed_coupon,reference_rate_floor,day_count,payment_frequency_months,maturity_date,original_par,current_par,purchase_price,rating_sp,rating_fitch,agency_recovery_rate,is_cov_lite,acquisition_date,amortization_rate_annual,data_status
+SYN-BS-0001,Synthetic Obligor 0001,Media,US,first_lien,floating,340.0,,0.0,ACT/360,3,2030-08-14,378000.0,378000.0,0.9881,CCC+,CCC+,0.485,False,2025-03-14,0.01,synthetic
+SYN-BS-0002,Synthetic Obligor 0002,Software,US,first_lien,floating,355.0,,0.005,ACT/360,3,2029-06-14,1862000.0,1862000.0,0.9942,BB,BB,0.435,False,2025-03-14,0.01,synthetic
+SYN-BS-0003,Synthetic Obligor 0003,Professional Services,US,first_lien,floating,385.0,,0.0,ACT/360,3,2030-08-14,1297000.0,1297000.0,0.9909,B,B,0.42,False,2025-03-14,0.01,synthetic
+SYN-BS-0004,Synthetic Obligor 0004,Commercial Services & Supplies,US,first_lien,floating,365.0,,0.0025,ACT/360,3,2030-06-14,1991000.0,1991000.0,0.993,B,B,0.412,True,2025-03-14,0.01,synthetic
+SYN-BS-0005,Synthetic Obligor 0005,Aerospace & Defense,US,first_lien,floating,370.0,,0.0025,ACT/360,3,2031-09-14,2196000.0,2196000.0,0.9863,B,B,0.401,False,2025-03-14,0.01,synthetic
+SYN-BS-0006,Synthetic Obligor 0006,Media,US,first_lien,floating,360.0,,0.0,ACT/360,3,2032-02-14,909000.0,909000.0,0.9877,B+,B+,0.474,True,2025-03-14,0.01,synthetic
+SYN-BS-0007,Synthetic Obligor 0007,Insurance,US,first_lien,floating,290.0,,0.0,ACT/360,3,2030-11-14,1468000.0,1468000.0,0.9861,B-,B-,0.477,True,2025-03-14,0.01,synthetic
+SYN-BS-0008,Synthetic Obligor 0008,Specialty Retail,US,first_lien,fixed,,0.0784,,30/360,3,2030-02-14,2294000.0,2294000.0,0.9977,B+,B+,0.494,True,2025-03-14,0.0,synthetic
+SYN-BS-0009,Synthetic Obligor 0009,Software,US,first_lien,floating,440.0,,0.005,ACT/360,3,2031-12-14,1716000.0,1716000.0,0.991,B-,B-,0.437,True,2025-03-14,0.01,synthetic
+SYN-BS-0010,Synthetic Obligor 0010,Commercial Services & Supplies,US,first_lien,floating,450.0,,0.0025,ACT/360,3,2031-04-14,899000.0,899000.0,0.997,BB,BB,0.456,True,2025-03-14,0.01,synthetic
+SYN-BS-0011,Synthetic Obligor 0011,Insurance,US,first_lien,floating,390.0,,0.005,ACT/360,3,2031-03-14,2354000.0,2354000.0,0.986,B,B,0.497,True,2025-03-14,0.01,synthetic
+SYN-BS-0012,Synthetic Obligor 0012,Media,US,first_lien,floating,310.0,,0.005,ACT/360,3,2030-09-14,1224000.0,1224000.0,0.9858,B,B,0.441,True,2025-03-14,0.01,synthetic
+SYN-BS-0013,Synthetic Obligor 0013,Chemicals,US,first_lien,floating,315.0,,0.0,ACT/360,3,2029-12-14,1506000.0,1506000.0,0.9859,CCC+,CCC+,0.457,True,2025-03-14,0.01,synthetic
+SYN-BS-0014,Synthetic Obligor 0014,Auto Components,US,first_lien,floating,300.0,,0.005,ACT/360,3,2029-08-14,1143000.0,1143000.0,0.9964,B+,B+,0.43,False,2025-03-14,0.01,synthetic
+SYN-BS-0015,Synthetic Obligor 0015,Health Care Providers & Services,US,first_lien,floating,365.0,,0.0025,ACT/360,3,2030-04-14,2763000.0,2763000.0,0.9899,B+,B+,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0016,Synthetic Obligor 0016,Health Care Providers & Services,US,first_lien,floating,385.0,,0.0,ACT/360,3,2031-07-14,1325000.0,1325000.0,0.9952,BB,BB,0.405,True,2025-03-14,0.01,synthetic
+SYN-BS-0017,Synthetic Obligor 0017,Diversified Telecommunication Services,US,first_lien,floating,390.0,,0.005,ACT/360,3,2030-10-14,1865000.0,1865000.0,0.9941,BB,BB,0.426,False,2025-03-14,0.01,synthetic
+SYN-BS-0018,Synthetic Obligor 0018,Health Care Providers & Services,US,first_lien,floating,380.0,,0.0025,ACT/360,3,2031-02-14,1377000.0,1377000.0,0.9944,B-,B-,0.456,True,2025-03-14,0.01,synthetic
+SYN-BS-0019,Synthetic Obligor 0019,Diversified Consumer Services,US,first_lien,floating,380.0,,0.0,ACT/360,3,2029-04-14,1032000.0,1032000.0,0.9994,BB-,BB-,0.487,True,2025-03-14,0.01,synthetic
+SYN-BS-0020,Synthetic Obligor 0020,Food Products,US,first_lien,floating,375.0,,0.0,ACT/360,3,2029-08-14,920000.0,920000.0,0.9976,B,B,0.495,True,2025-03-14,0.01,synthetic
+SYN-BS-0021,Synthetic Obligor 0021,Aerospace & Defense,CA,first_lien,floating,410.0,,0.0025,ACT/360,3,2031-04-14,3730000.0,3730000.0,0.9929,B-,B-,0.459,True,2025-03-14,0.01,synthetic
+SYN-BS-0022,Synthetic Obligor 0022,Diversified Consumer Services,US,first_lien,floating,380.0,,0.0,ACT/360,3,2031-09-14,983000.0,983000.0,0.9898,B-,B-,0.494,True,2025-03-14,0.01,synthetic
+SYN-BS-0023,Synthetic Obligor 0023,Health Care Providers & Services,US,first_lien,floating,285.0,,0.0,ACT/360,3,2031-09-14,1027000.0,1027000.0,0.9938,B+,B+,0.437,True,2025-03-14,0.01,synthetic
+SYN-BS-0024,Synthetic Obligor 0024,Food Products,US,first_lien,floating,330.0,,0.005,ACT/360,3,2031-06-14,2647000.0,2647000.0,0.9861,BB,BB,0.419,False,2025-03-14,0.01,synthetic
+SYN-BS-0025,Synthetic Obligor 0025,Software,US,first_lien,floating,295.0,,0.0025,ACT/360,3,2030-02-14,1063000.0,1063000.0,0.9926,B,B,0.449,True,2025-03-14,0.01,synthetic
+SYN-BS-0026,Synthetic Obligor 0026,Chemicals,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2031-09-14,829000.0,829000.0,0.9869,B+,B+,0.429,True,2025-03-14,0.01,synthetic
+SYN-BS-0027,Synthetic Obligor 0027,Media,US,first_lien,floating,305.0,,0.005,ACT/360,3,2030-01-14,904000.0,904000.0,0.9875,B,B,0.492,True,2025-03-14,0.01,synthetic
+SYN-BS-0028,Synthetic Obligor 0028,Software,US,first_lien,floating,335.0,,0.005,ACT/360,3,2031-07-14,828000.0,828000.0,0.9876,B,B,0.449,True,2025-03-14,0.01,synthetic
+SYN-BS-0029,Synthetic Obligor 0029,Health Care Providers & Services,US,first_lien,floating,425.0,,0.0,ACT/360,3,2031-11-14,1887000.0,1887000.0,0.9952,B-,B-,0.439,True,2025-03-14,0.01,synthetic
+SYN-BS-0030,Synthetic Obligor 0030,Diversified Consumer Services,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2031-01-14,766000.0,766000.0,0.9862,B+,B+,0.429,True,2025-03-14,0.01,synthetic
+SYN-BS-0031,Synthetic Obligor 0031,Health Care Providers & Services,US,first_lien,floating,340.0,,0.005,ACT/360,3,2031-05-14,1437000.0,1437000.0,0.9905,B,B,0.469,True,2025-03-14,0.01,synthetic
+SYN-BS-0032,Synthetic Obligor 0032,Chemicals,US,first_lien,floating,440.0,,0.005,ACT/360,3,2032-03-14,1327000.0,1327000.0,0.9964,B+,B+,0.415,True,2025-03-14,0.01,synthetic
+SYN-BS-0033,Synthetic Obligor 0033,Insurance,US,first_lien,floating,290.0,,0.005,ACT/360,3,2030-11-14,2811000.0,2811000.0,0.9969,B-,B-,0.425,True,2025-03-14,0.01,synthetic
+SYN-BS-0034,Synthetic Obligor 0034,Diversified Consumer Services,US,first_lien,floating,440.0,,0.005,ACT/360,3,2029-11-14,1255000.0,1255000.0,0.9948,B,B,0.476,True,2025-03-14,0.01,synthetic
+SYN-BS-0035,Synthetic Obligor 0035,Chemicals,US,first_lien,floating,300.0,,0.0025,ACT/360,3,2029-04-14,1415000.0,1415000.0,0.9905,B,B,0.499,False,2025-03-14,0.01,synthetic
+SYN-BS-0036,Synthetic Obligor 0036,Insurance,US,first_lien,floating,440.0,,0.005,ACT/360,3,2030-07-14,2604000.0,2604000.0,0.9956,B-,B-,0.408,True,2025-03-14,0.01,synthetic
+SYN-BS-0037,Synthetic Obligor 0037,Health Care Providers & Services,US,first_lien,floating,430.0,,0.005,ACT/360,3,2030-12-14,1907000.0,1907000.0,0.9911,B,B,0.412,True,2025-03-14,0.01,synthetic
+SYN-BS-0038,Synthetic Obligor 0038,Diversified Telecommunication Services,US,first_lien,floating,285.0,,0.0025,ACT/360,3,2030-07-14,1441000.0,1441000.0,0.9985,B,B,0.406,True,2025-03-14,0.01,synthetic
+SYN-BS-0039,Synthetic Obligor 0039,Health Care Providers & Services,US,first_lien,floating,365.0,,0.005,ACT/360,3,2029-10-14,2023000.0,2023000.0,0.9926,BB-,BB-,0.442,True,2025-03-14,0.01,synthetic
+SYN-BS-0040,Synthetic Obligor 0040,Professional Services,US,first_lien,floating,395.0,,0.0,ACT/360,3,2031-05-14,1285000.0,1285000.0,0.9897,BB,BB,0.474,True,2025-03-14,0.01,synthetic
+SYN-BS-0041,Synthetic Obligor 0041,Software,US,first_lien,floating,355.0,,0.005,ACT/360,3,2031-04-14,2136000.0,2136000.0,0.9992,B+,B+,0.441,True,2025-03-14,0.01,synthetic
+SYN-BS-0042,Synthetic Obligor 0042,Auto Components,US,first_lien,floating,440.0,,0.0,ACT/360,3,2031-02-14,1000000.0,1000000.0,0.9942,B-,B-,0.459,False,2025-03-14,0.01,synthetic
+SYN-BS-0043,Synthetic Obligor 0043,Software,US,first_lien,floating,285.0,,0.005,ACT/360,3,2032-03-14,1743000.0,1743000.0,0.9866,B,B,0.412,False,2025-03-14,0.01,synthetic
+SYN-BS-0044,Synthetic Obligor 0044,Health Care Providers & Services,US,first_lien,floating,400.0,,0.0,ACT/360,3,2030-02-14,1018000.0,1018000.0,0.9997,B+,B+,0.42,True,2025-03-14,0.01,synthetic
+SYN-BS-0045,Synthetic Obligor 0045,Building Products,US,first_lien,floating,435.0,,0.0,ACT/360,3,2029-04-14,1297000.0,1297000.0,0.9955,BB,BB,0.448,True,2025-03-14,0.01,synthetic
+SYN-BS-0046,Synthetic Obligor 0046,Software,US,first_lien,floating,330.0,,0.0,ACT/360,3,2031-12-14,1294000.0,1294000.0,0.9963,CCC+,CCC+,0.437,True,2025-03-14,0.01,synthetic
+SYN-BS-0047,Synthetic Obligor 0047,Insurance,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2032-01-14,970000.0,970000.0,0.9913,B+,B+,0.469,False,2025-03-14,0.01,synthetic
+SYN-BS-0048,Synthetic Obligor 0048,Health Care Providers & Services,US,first_lien,floating,360.0,,0.0,ACT/360,3,2030-12-14,792000.0,792000.0,0.9929,BB-,BB-,0.496,True,2025-03-14,0.01,synthetic
+SYN-BS-0049,Synthetic Obligor 0049,Trading Companies & Distributors,US,first_lien,floating,355.0,,0.005,ACT/360,3,2032-01-14,1561000.0,1561000.0,0.9882,BB-,BB-,0.426,False,2025-03-14,0.01,synthetic
+SYN-BS-0050,Synthetic Obligor 0050,IT Services,US,first_lien,floating,355.0,,0.005,ACT/360,3,2030-03-14,1262000.0,1262000.0,0.9886,B,B,0.494,False,2025-03-14,0.01,synthetic
+SYN-BS-0051,Synthetic Obligor 0051,Building Products,US,first_lien,floating,325.0,,0.0,ACT/360,3,2031-11-14,797000.0,797000.0,0.985,B+,B+,0.443,True,2025-03-14,0.01,synthetic
+SYN-BS-0052,Synthetic Obligor 0052,Trading Companies & Distributors,US,first_lien,floating,370.0,,0.005,ACT/360,3,2030-11-14,3366000.0,3366000.0,0.9901,B,B,0.486,False,2025-03-14,0.01,synthetic
+SYN-BS-0053,Synthetic Obligor 0053,Machinery,US,first_lien,floating,290.0,,0.0025,ACT/360,3,2029-10-14,816000.0,816000.0,0.9919,B,B,0.466,False,2025-03-14,0.01,synthetic
+SYN-BS-0054,Synthetic Obligor 0054,Trading Companies & Distributors,US,first_lien,floating,420.0,,0.005,ACT/360,3,2029-06-14,2093000.0,2093000.0,0.9862,B,B,0.451,True,2025-03-14,0.01,synthetic
+SYN-BS-0055,Synthetic Obligor 0055,Specialty Retail,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2030-11-14,988000.0,988000.0,0.999,B+,B+,0.45,False,2025-03-14,0.01,synthetic
+SYN-BS-0056,Synthetic Obligor 0056,Software,US,first_lien,floating,280.0,,0.0025,ACT/360,3,2029-12-14,1392000.0,1392000.0,0.9945,B-,B-,0.465,False,2025-03-14,0.01,synthetic
+SYN-BS-0057,Synthetic Obligor 0057,Machinery,US,first_lien,floating,425.0,,0.0025,ACT/360,3,2030-07-14,2534000.0,2534000.0,0.9927,B-,B-,0.415,True,2025-03-14,0.01,synthetic
+SYN-BS-0058,Synthetic Obligor 0058,Software,US,first_lien,floating,355.0,,0.0025,ACT/360,3,2031-09-14,2724000.0,2724000.0,0.9923,B+,B+,0.497,True,2025-03-14,0.01,synthetic
+SYN-BS-0059,Synthetic Obligor 0059,Building Products,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2031-01-14,944000.0,944000.0,0.9998,B,B,0.436,True,2025-03-14,0.01,synthetic
+SYN-BS-0060,Synthetic Obligor 0060,Commercial Services & Supplies,US,first_lien,floating,450.0,,0.0,ACT/360,3,2030-10-14,1676000.0,1676000.0,0.9884,B,B,0.461,False,2025-03-14,0.01,synthetic
+SYN-BS-0061,Synthetic Obligor 0061,IT Services,US,first_lien,floating,320.0,,0.0025,ACT/360,3,2031-01-14,1436000.0,1436000.0,0.9951,B,B,0.434,True,2025-03-14,0.01,synthetic
+SYN-BS-0062,Synthetic Obligor 0062,Media,US,first_lien,floating,440.0,,0.0025,ACT/360,3,2032-01-14,2169000.0,2169000.0,0.9946,B,B,0.447,True,2025-03-14,0.01,synthetic
+SYN-BS-0063,Synthetic Obligor 0063,Chemicals,US,first_lien,floating,390.0,,0.0,ACT/360,3,2031-07-14,1154000.0,1154000.0,0.9909,B,B,0.44,False,2025-03-14,0.01,synthetic
+SYN-BS-0064,Synthetic Obligor 0064,Chemicals,CA,first_lien,floating,360.0,,0.005,ACT/360,3,2030-01-14,1931000.0,1931000.0,0.9976,B+,B+,0.468,True,2025-03-14,0.01,synthetic
+SYN-BS-0065,Synthetic Obligor 0065,Diversified Consumer Services,US,first_lien,floating,295.0,,0.005,ACT/360,3,2031-10-14,822000.0,822000.0,0.9922,B+,B+,0.493,False,2025-03-14,0.01,synthetic
+SYN-BS-0066,Synthetic Obligor 0066,Specialty Retail,US,first_lien,floating,305.0,,0.005,ACT/360,3,2030-04-14,1149000.0,1149000.0,0.988,B,B,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0067,Synthetic Obligor 0067,Diversified Telecommunication Services,US,first_lien,floating,420.0,,0.005,ACT/360,3,2031-05-14,1202000.0,1202000.0,0.9897,B,B,0.415,True,2025-03-14,0.01,synthetic
+SYN-BS-0068,Synthetic Obligor 0068,Professional Services,US,first_lien,floating,365.0,,0.0025,ACT/360,3,2031-09-14,1233000.0,1233000.0,0.99,B-,B-,0.497,True,2025-03-14,0.01,synthetic
+SYN-BS-0069,Synthetic Obligor 0069,Software,US,first_lien,floating,315.0,,0.005,ACT/360,3,2031-01-14,1427000.0,1427000.0,0.9887,B+,B+,0.453,True,2025-03-14,0.01,synthetic
+SYN-BS-0070,Synthetic Obligor 0070,Diversified Consumer Services,US,first_lien,floating,385.0,,0.0025,ACT/360,3,2031-11-14,2467000.0,2467000.0,0.9857,BB,BB,0.498,True,2025-03-14,0.01,synthetic
+SYN-BS-0071,Synthetic Obligor 0071,Insurance,US,first_lien,floating,380.0,,0.0025,ACT/360,3,2031-03-14,781000.0,781000.0,0.9934,BB,BB,0.41,True,2025-03-14,0.01,synthetic
+SYN-BS-0072,Synthetic Obligor 0072,Insurance,US,first_lien,floating,355.0,,0.0,ACT/360,3,2030-12-14,1026000.0,1026000.0,0.9854,B,B,0.445,False,2025-03-14,0.01,synthetic
+SYN-BS-0073,Synthetic Obligor 0073,Software,US,first_lien,floating,305.0,,0.0,ACT/360,3,2030-12-14,722000.0,722000.0,0.9894,B-,B-,0.455,True,2025-03-14,0.01,synthetic
+SYN-BS-0074,Synthetic Obligor 0074,"Hotels, Restaurants & Leisure",US,first_lien,floating,450.0,,0.0,ACT/360,3,2030-04-14,709000.0,709000.0,0.9966,B,B,0.475,True,2025-03-14,0.01,synthetic
+SYN-BS-0075,Synthetic Obligor 0075,Commercial Services & Supplies,US,first_lien,floating,325.0,,0.0025,ACT/360,3,2031-12-14,1375000.0,1375000.0,0.9925,BB,BB,0.428,True,2025-03-14,0.01,synthetic
+SYN-BS-0076,Synthetic Obligor 0076,Aerospace & Defense,US,first_lien,floating,355.0,,0.0,ACT/360,3,2031-01-14,575000.0,575000.0,0.9934,B+,B+,0.413,False,2025-03-14,0.01,synthetic
+SYN-BS-0077,Synthetic Obligor 0077,IT Services,US,first_lien,fixed,,0.0942,,30/360,3,2029-04-14,1340000.0,1340000.0,0.9977,CCC+,CCC+,0.455,False,2025-03-14,0.0,synthetic
+SYN-BS-0078,Synthetic Obligor 0078,Insurance,US,first_lien,floating,365.0,,0.005,ACT/360,3,2030-03-14,1150000.0,1150000.0,0.9944,B-,B-,0.436,False,2025-03-14,0.01,synthetic
+SYN-BS-0079,Synthetic Obligor 0079,Chemicals,US,first_lien,floating,310.0,,0.0,ACT/360,3,2031-11-14,1121000.0,1121000.0,0.9855,BB-,BB-,0.478,True,2025-03-14,0.01,synthetic
+SYN-BS-0080,Synthetic Obligor 0080,Aerospace & Defense,US,first_lien,floating,375.0,,0.005,ACT/360,3,2032-02-14,640000.0,640000.0,0.9898,BB-,BB-,0.464,False,2025-03-14,0.01,synthetic
+SYN-BS-0081,Synthetic Obligor 0081,Diversified Telecommunication Services,US,first_lien,floating,355.0,,0.0,ACT/360,3,2032-02-14,867000.0,867000.0,0.999,BB,BB,0.476,False,2025-03-14,0.01,synthetic
+SYN-BS-0082,Synthetic Obligor 0082,Professional Services,US,first_lien,floating,315.0,,0.005,ACT/360,3,2030-04-14,2315000.0,2315000.0,0.9972,B,B,0.469,False,2025-03-14,0.01,synthetic
+SYN-BS-0083,Synthetic Obligor 0083,Auto Components,US,first_lien,floating,445.0,,0.0025,ACT/360,3,2031-01-14,1685000.0,1685000.0,0.9983,BB-,BB-,0.497,True,2025-03-14,0.01,synthetic
+SYN-BS-0084,Synthetic Obligor 0084,Software,US,first_lien,floating,355.0,,0.005,ACT/360,3,2031-11-14,2471000.0,2471000.0,0.9965,B+,B+,0.489,True,2025-03-14,0.01,synthetic
+SYN-BS-0085,Synthetic Obligor 0085,Electronic Equipment,US,first_lien,floating,330.0,,0.0025,ACT/360,3,2031-08-14,1563000.0,1563000.0,0.9914,BB-,BB-,0.409,True,2025-03-14,0.01,synthetic
+SYN-BS-0086,Synthetic Obligor 0086,IT Services,US,first_lien,floating,365.0,,0.0,ACT/360,3,2029-04-14,2389000.0,2389000.0,0.9871,B+,B+,0.405,False,2025-03-14,0.01,synthetic
+SYN-BS-0087,Synthetic Obligor 0087,IT Services,US,first_lien,floating,290.0,,0.005,ACT/360,3,2030-07-14,3039000.0,3039000.0,0.9997,BB,BB,0.485,True,2025-03-14,0.01,synthetic
+SYN-BS-0088,Synthetic Obligor 0088,Commercial Services & Supplies,US,first_lien,floating,360.0,,0.0,ACT/360,3,2030-09-14,4797000.0,4797000.0,0.9961,B-,B-,0.432,True,2025-03-14,0.01,synthetic
+SYN-BS-0089,Synthetic Obligor 0089,Media,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2031-06-14,1548000.0,1548000.0,0.9961,B,B,0.482,False,2025-03-14,0.01,synthetic
+SYN-BS-0090,Synthetic Obligor 0090,Chemicals,US,first_lien,floating,440.0,,0.0025,ACT/360,3,2030-09-14,1037000.0,1037000.0,0.9965,B,B,0.437,True,2025-03-14,0.01,synthetic
+SYN-BS-0091,Synthetic Obligor 0091,IT Services,US,first_lien,floating,295.0,,0.0,ACT/360,3,2031-09-14,937000.0,937000.0,0.9988,B+,B+,0.446,False,2025-03-14,0.01,synthetic
+SYN-BS-0092,Synthetic Obligor 0092,Media,US,first_lien,floating,300.0,,0.005,ACT/360,3,2031-08-14,2513000.0,2513000.0,0.9926,BB-,BB-,0.447,False,2025-03-14,0.01,synthetic
+SYN-BS-0093,Synthetic Obligor 0093,Diversified Consumer Services,US,first_lien,floating,335.0,,0.0,ACT/360,3,2029-11-14,1169000.0,1169000.0,0.9996,BB-,BB-,0.447,False,2025-03-14,0.01,synthetic
+SYN-BS-0094,Synthetic Obligor 0094,Commercial Services & Supplies,US,first_lien,floating,360.0,,0.005,ACT/360,3,2029-12-14,773000.0,773000.0,0.9989,BB,BB,0.491,True,2025-03-14,0.01,synthetic
+SYN-BS-0095,Synthetic Obligor 0095,Insurance,US,first_lien,floating,430.0,,0.0025,ACT/360,3,2029-08-14,1011000.0,1011000.0,0.991,B-,B-,0.411,True,2025-03-14,0.01,synthetic
+SYN-BS-0096,Synthetic Obligor 0096,Diversified Telecommunication Services,US,first_lien,floating,375.0,,0.0,ACT/360,3,2030-08-14,1417000.0,1417000.0,0.9858,B+,B+,0.483,True,2025-03-14,0.01,synthetic
+SYN-BS-0097,Synthetic Obligor 0097,Commercial Services & Supplies,US,first_lien,floating,310.0,,0.005,ACT/360,3,2031-06-14,2218000.0,2218000.0,0.9997,BB,BB,0.423,True,2025-03-14,0.01,synthetic
+SYN-BS-0098,Synthetic Obligor 0098,Professional Services,US,first_lien,floating,350.0,,0.0,ACT/360,3,2031-10-14,1314000.0,1314000.0,0.993,B,B,0.458,True,2025-03-14,0.01,synthetic
+SYN-BS-0099,Synthetic Obligor 0099,Aerospace & Defense,US,first_lien,floating,350.0,,0.0025,ACT/360,3,2029-09-14,1607000.0,1607000.0,0.9872,B+,B+,0.407,True,2025-03-14,0.01,synthetic
+SYN-BS-0100,Synthetic Obligor 0100,Health Care Providers & Services,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2031-07-14,2225000.0,2225000.0,0.995,B-,B-,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0101,Synthetic Obligor 0101,Software,US,first_lien,floating,315.0,,0.0025,ACT/360,3,2029-04-14,2014000.0,2014000.0,0.9961,B,B,0.455,False,2025-03-14,0.01,synthetic
+SYN-BS-0102,Synthetic Obligor 0102,IT Services,US,first_lien,floating,395.0,,0.0,ACT/360,3,2031-05-14,1542000.0,1542000.0,0.9934,B-,B-,0.46,True,2025-03-14,0.01,synthetic
+SYN-BS-0103,Synthetic Obligor 0103,Trading Companies & Distributors,US,first_lien,floating,320.0,,0.0,ACT/360,3,2030-02-14,3895000.0,3895000.0,0.9852,BB-,BB-,0.401,True,2025-03-14,0.01,synthetic
+SYN-BS-0104,Synthetic Obligor 0104,Commercial Services & Supplies,US,first_lien,floating,305.0,,0.0025,ACT/360,3,2030-11-14,3123000.0,3123000.0,0.995,B-,B-,0.476,True,2025-03-14,0.01,synthetic
+SYN-BS-0105,Synthetic Obligor 0105,IT Services,US,first_lien,floating,280.0,,0.0,ACT/360,3,2029-08-14,1775000.0,1775000.0,0.9881,B,B,0.48,True,2025-03-14,0.01,synthetic
+SYN-BS-0106,Synthetic Obligor 0106,Trading Companies & Distributors,US,first_lien,floating,370.0,,0.0,ACT/360,3,2030-03-14,979000.0,979000.0,0.9987,B+,B+,0.442,False,2025-03-14,0.01,synthetic
+SYN-BS-0107,Synthetic Obligor 0107,Commercial Services & Supplies,US,first_lien,floating,445.0,,0.0025,ACT/360,3,2029-11-14,1168000.0,1168000.0,0.9903,B,B,0.404,False,2025-03-14,0.01,synthetic
+SYN-BS-0108,Synthetic Obligor 0108,Media,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2030-06-14,1731000.0,1731000.0,0.9992,BB-,BB-,0.451,True,2025-03-14,0.01,synthetic
+SYN-BS-0109,Synthetic Obligor 0109,Aerospace & Defense,US,first_lien,floating,275.0,,0.0025,ACT/360,3,2032-01-14,3194000.0,3194000.0,0.9924,B-,B-,0.405,True,2025-03-14,0.01,synthetic
+SYN-BS-0110,Synthetic Obligor 0110,Software,US,first_lien,floating,345.0,,0.0025,ACT/360,3,2030-10-14,1676000.0,1676000.0,0.9924,BB-,BB-,0.489,True,2025-03-14,0.01,synthetic
+SYN-BS-0111,Synthetic Obligor 0111,IT Services,US,first_lien,floating,290.0,,0.0,ACT/360,3,2031-02-14,1056000.0,1056000.0,0.9878,B+,B+,0.435,False,2025-03-14,0.01,synthetic
+SYN-BS-0112,Synthetic Obligor 0112,Commercial Services & Supplies,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2030-02-14,855000.0,855000.0,0.9967,B-,B-,0.488,True,2025-03-14,0.01,synthetic
+SYN-BS-0113,Synthetic Obligor 0113,Diversified Consumer Services,CA,first_lien,floating,395.0,,0.0,ACT/360,3,2030-01-14,594000.0,594000.0,0.9984,B,B,0.478,True,2025-03-14,0.01,synthetic
+SYN-BS-0114,Synthetic Obligor 0114,Building Products,US,first_lien,floating,350.0,,0.0025,ACT/360,3,2029-07-14,520000.0,520000.0,0.9992,B,B,0.441,True,2025-03-14,0.01,synthetic
+SYN-BS-0115,Synthetic Obligor 0115,Insurance,US,first_lien,floating,420.0,,0.005,ACT/360,3,2029-05-14,969000.0,969000.0,0.9913,B-,B-,0.5,True,2025-03-14,0.01,synthetic
+SYN-BS-0116,Synthetic Obligor 0116,Diversified Consumer Services,US,first_lien,floating,310.0,,0.0,ACT/360,3,2030-07-14,1235000.0,1235000.0,0.9893,B,B,0.476,True,2025-03-14,0.01,synthetic
+SYN-BS-0117,Synthetic Obligor 0117,Auto Components,US,first_lien,floating,340.0,,0.0025,ACT/360,3,2029-08-14,1811000.0,1811000.0,0.998,B,B,0.459,False,2025-03-14,0.01,synthetic
+SYN-BS-0118,Synthetic Obligor 0118,Trading Companies & Distributors,US,first_lien,floating,425.0,,0.005,ACT/360,3,2030-06-14,1136000.0,1136000.0,0.9999,BB-,BB-,0.413,True,2025-03-14,0.01,synthetic
+SYN-BS-0119,Synthetic Obligor 0119,Specialty Retail,US,first_lien,floating,425.0,,0.0025,ACT/360,3,2030-02-14,1480000.0,1480000.0,0.986,B+,B+,0.476,True,2025-03-14,0.01,synthetic
+SYN-BS-0120,Synthetic Obligor 0120,Software,US,first_lien,floating,420.0,,0.005,ACT/360,3,2030-02-14,1786000.0,1786000.0,0.9865,B,B,0.46,True,2025-03-14,0.01,synthetic
+SYN-BS-0121,Synthetic Obligor 0121,Diversified Consumer Services,US,first_lien,floating,405.0,,0.0025,ACT/360,3,2029-08-14,2600000.0,2600000.0,0.9996,B,B,0.479,True,2025-03-14,0.01,synthetic
+SYN-BS-0122,Synthetic Obligor 0122,Electronic Equipment,US,first_lien,floating,315.0,,0.0025,ACT/360,3,2029-07-14,1135000.0,1135000.0,0.9919,B+,B+,0.425,False,2025-03-14,0.01,synthetic
+SYN-BS-0123,Synthetic Obligor 0123,Containers & Packaging,US,first_lien,floating,295.0,,0.0,ACT/360,3,2031-11-14,1389000.0,1389000.0,0.9921,B+,B+,0.418,False,2025-03-14,0.01,synthetic
+SYN-BS-0124,Synthetic Obligor 0124,Health Care Providers & Services,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2030-11-14,1209000.0,1209000.0,0.9901,BB-,BB-,0.453,True,2025-03-14,0.01,synthetic
+SYN-BS-0125,Synthetic Obligor 0125,Software,US,first_lien,floating,375.0,,0.0025,ACT/360,3,2029-07-14,507000.0,507000.0,0.9902,CCC+,CCC+,0.447,False,2025-03-14,0.01,synthetic
+SYN-BS-0126,Synthetic Obligor 0126,Electronic Equipment,US,first_lien,floating,420.0,,0.0025,ACT/360,3,2029-10-14,795000.0,795000.0,0.9866,B,B,0.407,True,2025-03-14,0.01,synthetic
+SYN-BS-0127,Synthetic Obligor 0127,Health Care Providers & Services,US,first_lien,floating,400.0,,0.0025,ACT/360,3,2031-10-14,1455000.0,1455000.0,0.9915,B,B,0.436,True,2025-03-14,0.01,synthetic
+SYN-BS-0128,Synthetic Obligor 0128,Aerospace & Defense,US,first_lien,floating,345.0,,0.005,ACT/360,3,2031-06-14,1301000.0,1301000.0,0.9866,B,B,0.409,True,2025-03-14,0.01,synthetic
+SYN-BS-0129,Synthetic Obligor 0129,Commercial Services & Supplies,US,first_lien,floating,435.0,,0.0,ACT/360,3,2031-03-14,671000.0,671000.0,0.9986,BB-,BB-,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0130,Synthetic Obligor 0130,Professional Services,US,first_lien,floating,375.0,,0.0,ACT/360,3,2030-07-14,1808000.0,1808000.0,0.9993,B,B,0.467,False,2025-03-14,0.01,synthetic
+SYN-BS-0131,Synthetic Obligor 0131,Diversified Consumer Services,US,first_lien,floating,360.0,,0.005,ACT/360,3,2030-01-14,1667000.0,1667000.0,0.9991,B,B,0.445,True,2025-03-14,0.01,synthetic
+SYN-BS-0132,Synthetic Obligor 0132,Insurance,US,first_lien,floating,395.0,,0.0,ACT/360,3,2029-10-14,1598000.0,1598000.0,0.9887,BB,BB,0.445,True,2025-03-14,0.01,synthetic
+SYN-BS-0133,Synthetic Obligor 0133,Software,US,first_lien,floating,355.0,,0.0,ACT/360,3,2030-10-14,1340000.0,1340000.0,0.9865,BB-,BB-,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0134,Synthetic Obligor 0134,Machinery,US,first_lien,floating,310.0,,0.0,ACT/360,3,2029-09-14,2278000.0,2278000.0,0.9908,B,B,0.464,True,2025-03-14,0.01,synthetic
+SYN-BS-0135,Synthetic Obligor 0135,Software,US,first_lien,floating,350.0,,0.005,ACT/360,3,2032-01-14,1412000.0,1412000.0,0.9887,BB,BB,0.432,False,2025-03-14,0.01,synthetic
+SYN-BS-0136,Synthetic Obligor 0136,Health Care Providers & Services,US,first_lien,floating,380.0,,0.0025,ACT/360,3,2029-12-14,781000.0,781000.0,0.9915,B+,B+,0.493,True,2025-03-14,0.01,synthetic
+SYN-BS-0137,Synthetic Obligor 0137,Trading Companies & Distributors,CA,first_lien,floating,380.0,,0.0025,ACT/360,3,2032-02-14,1972000.0,1972000.0,0.9858,BB-,BB-,0.432,True,2025-03-14,0.01,synthetic
+SYN-BS-0138,Synthetic Obligor 0138,Auto Components,US,first_lien,floating,290.0,,0.0,ACT/360,3,2032-01-14,1460000.0,1460000.0,0.9973,B,B,0.44,True,2025-03-14,0.01,synthetic
+SYN-BS-0139,Synthetic Obligor 0139,Chemicals,US,first_lien,floating,425.0,,0.005,ACT/360,3,2032-03-14,1653000.0,1653000.0,0.9928,B-,B-,0.419,True,2025-03-14,0.01,synthetic
+SYN-BS-0140,Synthetic Obligor 0140,Professional Services,US,first_lien,floating,425.0,,0.005,ACT/360,3,2032-02-14,764000.0,764000.0,0.9909,B+,B+,0.489,True,2025-03-14,0.01,synthetic
+SYN-BS-0141,Synthetic Obligor 0141,Commercial Services & Supplies,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2029-06-14,1676000.0,1676000.0,0.9979,B,B,0.432,True,2025-03-14,0.01,synthetic
+SYN-BS-0142,Synthetic Obligor 0142,Auto Components,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2029-06-14,3349000.0,3349000.0,0.9924,B+,B+,0.407,False,2025-03-14,0.01,synthetic
+SYN-BS-0143,Synthetic Obligor 0143,Media,US,first_lien,floating,300.0,,0.005,ACT/360,3,2032-02-14,1114000.0,1114000.0,0.9898,B+,B+,0.449,True,2025-03-14,0.01,synthetic
+SYN-BS-0144,Synthetic Obligor 0144,Insurance,US,first_lien,floating,395.0,,0.0,ACT/360,3,2030-08-14,1975000.0,1975000.0,0.9927,BB-,BB-,0.478,True,2025-03-14,0.01,synthetic
+SYN-BS-0145,Synthetic Obligor 0145,Chemicals,US,first_lien,floating,430.0,,0.0,ACT/360,3,2030-04-14,2925000.0,2925000.0,0.9981,B+,B+,0.481,False,2025-03-14,0.01,synthetic
+SYN-BS-0146,Synthetic Obligor 0146,Media,US,first_lien,floating,375.0,,0.0025,ACT/360,3,2030-10-14,698000.0,698000.0,0.995,B+,B+,0.475,False,2025-03-14,0.01,synthetic
+SYN-BS-0147,Synthetic Obligor 0147,Commercial Services & Supplies,US,first_lien,floating,300.0,,0.005,ACT/360,3,2030-05-14,1409000.0,1409000.0,0.9859,BB,BB,0.484,False,2025-03-14,0.01,synthetic
+SYN-BS-0148,Synthetic Obligor 0148,Containers & Packaging,US,first_lien,floating,320.0,,0.0,ACT/360,3,2032-03-14,862000.0,862000.0,0.9868,BB-,BB-,0.435,True,2025-03-14,0.01,synthetic
+SYN-BS-0149,Synthetic Obligor 0149,Software,US,first_lien,floating,440.0,,0.0025,ACT/360,3,2030-12-14,2065000.0,2065000.0,0.9905,B,B,0.485,True,2025-03-14,0.01,synthetic
+SYN-BS-0150,Synthetic Obligor 0150,Diversified Consumer Services,US,first_lien,floating,350.0,,0.0,ACT/360,3,2029-04-14,1342000.0,1342000.0,0.9976,BB,BB,0.418,True,2025-03-14,0.01,synthetic
+SYN-BS-0151,Synthetic Obligor 0151,Containers & Packaging,US,first_lien,floating,320.0,,0.005,ACT/360,3,2029-10-14,1944000.0,1944000.0,0.9855,BB-,BB-,0.421,True,2025-03-14,0.01,synthetic
+SYN-BS-0152,Synthetic Obligor 0152,Health Care Providers & Services,US,first_lien,floating,415.0,,0.005,ACT/360,3,2031-12-14,2179000.0,2179000.0,0.9893,B+,B+,0.439,True,2025-03-14,0.01,synthetic
+SYN-BS-0153,Synthetic Obligor 0153,Food Products,US,first_lien,floating,445.0,,0.0,ACT/360,3,2030-11-14,1883000.0,1883000.0,0.9991,B,B,0.492,False,2025-03-14,0.01,synthetic
+SYN-BS-0154,Synthetic Obligor 0154,Diversified Telecommunication Services,US,first_lien,floating,365.0,,0.005,ACT/360,3,2030-07-14,1475000.0,1475000.0,0.9907,B-,B-,0.404,True,2025-03-14,0.01,synthetic
+SYN-BS-0155,Synthetic Obligor 0155,Commercial Services & Supplies,US,first_lien,floating,305.0,,0.0025,ACT/360,3,2032-03-14,772000.0,772000.0,0.9958,B-,B-,0.42,True,2025-03-14,0.01,synthetic
+SYN-BS-0156,Synthetic Obligor 0156,Diversified Telecommunication Services,US,first_lien,floating,435.0,,0.0025,ACT/360,3,2030-01-14,685000.0,685000.0,0.9888,B,B,0.43,False,2025-03-14,0.01,synthetic
+SYN-BS-0157,Synthetic Obligor 0157,Trading Companies & Distributors,US,first_lien,floating,370.0,,0.005,ACT/360,3,2029-12-14,661000.0,661000.0,0.9993,B-,B-,0.441,True,2025-03-14,0.01,synthetic
+SYN-BS-0158,Synthetic Obligor 0158,Chemicals,US,first_lien,floating,400.0,,0.0025,ACT/360,3,2029-05-14,4102000.0,4102000.0,0.9981,B-,B-,0.497,False,2025-03-14,0.01,synthetic
+SYN-BS-0159,Synthetic Obligor 0159,Insurance,US,first_lien,floating,315.0,,0.0025,ACT/360,3,2029-12-14,1861000.0,1861000.0,0.996,B-,B-,0.5,False,2025-03-14,0.01,synthetic
+SYN-BS-0160,Synthetic Obligor 0160,Media,US,first_lien,floating,445.0,,0.0,ACT/360,3,2032-02-14,1349000.0,1349000.0,0.9998,B,B,0.413,True,2025-03-14,0.01,synthetic
+SYN-BS-0161,Synthetic Obligor 0161,Software,US,first_lien,floating,435.0,,0.0025,ACT/360,3,2031-03-14,934000.0,934000.0,0.9921,B+,B+,0.495,True,2025-03-14,0.01,synthetic
+SYN-BS-0162,Synthetic Obligor 0162,Food Products,CA,first_lien,floating,335.0,,0.005,ACT/360,3,2029-04-14,1468000.0,1468000.0,0.9923,BB-,BB-,0.484,True,2025-03-14,0.01,synthetic
+SYN-BS-0163,Synthetic Obligor 0163,Trading Companies & Distributors,US,first_lien,floating,310.0,,0.0025,ACT/360,3,2029-09-14,1260000.0,1260000.0,0.9955,CCC+,CCC+,0.441,True,2025-03-14,0.01,synthetic
+SYN-BS-0164,Synthetic Obligor 0164,Media,US,first_lien,floating,370.0,,0.005,ACT/360,3,2031-04-14,2285000.0,2285000.0,0.9883,BB-,BB-,0.479,True,2025-03-14,0.01,synthetic
+SYN-BS-0165,Synthetic Obligor 0165,Health Care Providers & Services,US,first_lien,floating,310.0,,0.005,ACT/360,3,2029-11-14,1643000.0,1643000.0,0.9938,B-,B-,0.472,True,2025-03-14,0.01,synthetic
+SYN-BS-0166,Synthetic Obligor 0166,Building Products,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2030-11-14,2183000.0,2183000.0,0.997,B,B,0.425,True,2025-03-14,0.01,synthetic
+SYN-BS-0167,Synthetic Obligor 0167,Insurance,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2030-08-14,2301000.0,2301000.0,0.9925,B+,B+,0.456,True,2025-03-14,0.01,synthetic
+SYN-BS-0168,Synthetic Obligor 0168,Trading Companies & Distributors,US,first_lien,floating,440.0,,0.005,ACT/360,3,2029-10-14,1569000.0,1569000.0,0.9965,CCC+,CCC+,0.46,True,2025-03-14,0.01,synthetic
+SYN-BS-0169,Synthetic Obligor 0169,Specialty Retail,US,first_lien,floating,310.0,,0.005,ACT/360,3,2031-12-14,1478000.0,1478000.0,0.9869,B-,B-,0.414,True,2025-03-14,0.01,synthetic
+SYN-BS-0170,Synthetic Obligor 0170,Health Care Providers & Services,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2032-03-14,2328000.0,2328000.0,0.9892,B,B,0.434,True,2025-03-14,0.01,synthetic
+SYN-BS-0171,Synthetic Obligor 0171,Health Care Providers & Services,US,first_lien,floating,325.0,,0.0,ACT/360,3,2030-01-14,1520000.0,1520000.0,0.9887,B-,B-,0.44,True,2025-03-14,0.01,synthetic
+SYN-BS-0172,Synthetic Obligor 0172,Commercial Services & Supplies,US,first_lien,floating,425.0,,0.0,ACT/360,3,2030-07-14,1760000.0,1760000.0,0.9894,B,B,0.466,False,2025-03-14,0.01,synthetic
+SYN-BS-0173,Synthetic Obligor 0173,Software,US,first_lien,floating,370.0,,0.005,ACT/360,3,2029-06-14,1540000.0,1540000.0,0.9981,B-,B-,0.407,False,2025-03-14,0.01,synthetic
+SYN-BS-0174,Synthetic Obligor 0174,Chemicals,US,first_lien,floating,350.0,,0.0025,ACT/360,3,2029-10-14,2400000.0,2400000.0,0.9967,B-,B-,0.466,False,2025-03-14,0.01,synthetic
+SYN-BS-0175,Synthetic Obligor 0175,Building Products,US,first_lien,floating,340.0,,0.005,ACT/360,3,2029-12-14,1762000.0,1762000.0,0.9923,B+,B+,0.412,False,2025-03-14,0.01,synthetic
+SYN-BS-0176,Synthetic Obligor 0176,Auto Components,US,first_lien,floating,305.0,,0.0,ACT/360,3,2030-04-14,1394000.0,1394000.0,0.991,B-,B-,0.432,True,2025-03-14,0.01,synthetic
+SYN-BS-0177,Synthetic Obligor 0177,Food Products,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2031-09-14,775000.0,775000.0,0.9965,B,B,0.472,True,2025-03-14,0.01,synthetic
+SYN-BS-0178,Synthetic Obligor 0178,Specialty Retail,US,first_lien,floating,280.0,,0.0025,ACT/360,3,2029-11-14,2140000.0,2140000.0,0.9976,BB-,BB-,0.471,True,2025-03-14,0.01,synthetic
+SYN-BS-0179,Synthetic Obligor 0179,Chemicals,US,first_lien,floating,400.0,,0.0,ACT/360,3,2030-04-14,2960000.0,2960000.0,0.9892,B+,B+,0.436,True,2025-03-14,0.01,synthetic
+SYN-BS-0180,Synthetic Obligor 0180,Diversified Consumer Services,US,first_lien,floating,380.0,,0.0025,ACT/360,3,2030-04-14,1026000.0,1026000.0,0.9899,B,B,0.407,False,2025-03-14,0.01,synthetic
+SYN-BS-0181,Synthetic Obligor 0181,Food Products,US,first_lien,floating,440.0,,0.0,ACT/360,3,2031-03-14,1340000.0,1340000.0,0.9857,B+,B+,0.458,True,2025-03-14,0.01,synthetic
+SYN-BS-0182,Synthetic Obligor 0182,Software,US,first_lien,floating,365.0,,0.005,ACT/360,3,2031-12-14,2293000.0,2293000.0,0.9893,B,B,0.484,True,2025-03-14,0.01,synthetic
+SYN-BS-0183,Synthetic Obligor 0183,Aerospace & Defense,US,first_lien,floating,365.0,,0.005,ACT/360,3,2030-11-14,1945000.0,1945000.0,0.9908,B,B,0.416,True,2025-03-14,0.01,synthetic
+SYN-BS-0184,Synthetic Obligor 0184,Insurance,US,first_lien,floating,420.0,,0.005,ACT/360,3,2030-11-14,1903000.0,1903000.0,0.9954,B,B,0.454,True,2025-03-14,0.01,synthetic
+SYN-BS-0185,Synthetic Obligor 0185,Diversified Consumer Services,CA,first_lien,floating,430.0,,0.0,ACT/360,3,2031-04-14,1179000.0,1179000.0,0.9904,BB-,BB-,0.45,True,2025-03-14,0.01,synthetic
+SYN-BS-0186,Synthetic Obligor 0186,IT Services,US,first_lien,floating,320.0,,0.0025,ACT/360,3,2031-02-14,1401000.0,1401000.0,0.9892,BB,BB,0.5,True,2025-03-14,0.01,synthetic
+SYN-BS-0187,Synthetic Obligor 0187,Software,US,first_lien,floating,355.0,,0.005,ACT/360,3,2030-07-14,1690000.0,1690000.0,0.985,B,B,0.426,False,2025-03-14,0.01,synthetic
+SYN-BS-0188,Synthetic Obligor 0188,Chemicals,US,first_lien,floating,425.0,,0.0,ACT/360,3,2031-08-14,1620000.0,1620000.0,0.9903,B,B,0.464,True,2025-03-14,0.01,synthetic
+SYN-BS-0189,Synthetic Obligor 0189,Commercial Services & Supplies,US,first_lien,floating,385.0,,0.005,ACT/360,3,2029-10-14,1887000.0,1887000.0,0.9912,BB-,BB-,0.488,True,2025-03-14,0.01,synthetic
+SYN-BS-0190,Synthetic Obligor 0190,IT Services,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2029-07-14,2029000.0,2029000.0,0.9955,B,B,0.414,True,2025-03-14,0.01,synthetic
+SYN-BS-0191,Synthetic Obligor 0191,Diversified Consumer Services,US,first_lien,floating,385.0,,0.0,ACT/360,3,2029-04-14,918000.0,918000.0,0.9945,B,B,0.408,True,2025-03-14,0.01,synthetic
+SYN-BS-0192,Synthetic Obligor 0192,"Hotels, Restaurants & Leisure",US,first_lien,floating,370.0,,0.0,ACT/360,3,2031-04-14,1322000.0,1322000.0,0.9945,B,B,0.435,True,2025-03-14,0.01,synthetic
+SYN-BS-0193,Synthetic Obligor 0193,Insurance,US,first_lien,floating,440.0,,0.0,ACT/360,3,2030-02-14,1593000.0,1593000.0,0.9874,B,B,0.434,True,2025-03-14,0.01,synthetic
+SYN-BS-0194,Synthetic Obligor 0194,Software,US,first_lien,floating,335.0,,0.0,ACT/360,3,2031-12-14,1442000.0,1442000.0,0.9857,BB-,BB-,0.473,True,2025-03-14,0.01,synthetic
+SYN-BS-0195,Synthetic Obligor 0195,Health Care Providers & Services,US,first_lien,floating,315.0,,0.005,ACT/360,3,2032-02-14,3468000.0,3468000.0,0.9939,B,B,0.43,False,2025-03-14,0.01,synthetic
+SYN-BS-0196,Synthetic Obligor 0196,Trading Companies & Distributors,US,first_lien,floating,425.0,,0.0,ACT/360,3,2031-08-14,3025000.0,3025000.0,0.995,BB,BB,0.495,True,2025-03-14,0.01,synthetic
+SYN-BS-0197,Synthetic Obligor 0197,Machinery,US,first_lien,floating,365.0,,0.005,ACT/360,3,2029-10-14,1270000.0,1270000.0,0.9899,B,B,0.438,True,2025-03-14,0.01,synthetic
+SYN-BS-0198,Synthetic Obligor 0198,Auto Components,US,first_lien,floating,415.0,,0.005,ACT/360,3,2029-09-14,985000.0,985000.0,0.9916,B-,B-,0.455,True,2025-03-14,0.01,synthetic
+SYN-BS-0199,Synthetic Obligor 0199,Diversified Telecommunication Services,US,first_lien,floating,415.0,,0.005,ACT/360,3,2030-12-14,1813000.0,1813000.0,0.9939,B,B,0.427,True,2025-03-14,0.01,synthetic
+SYN-BS-0200,Synthetic Obligor 0200,Insurance,US,first_lien,floating,355.0,,0.005,ACT/360,3,2030-08-14,1113000.0,1113000.0,0.9921,B-,B-,0.467,True,2025-03-14,0.01,synthetic
+SYN-BS-0201,Synthetic Obligor 0201,Chemicals,US,first_lien,floating,440.0,,0.0,ACT/360,3,2029-05-14,1469000.0,1469000.0,0.9865,B,B,0.413,False,2025-03-14,0.01,synthetic
+SYN-BS-0202,Synthetic Obligor 0202,Auto Components,US,first_lien,floating,345.0,,0.0025,ACT/360,3,2031-05-14,1202000.0,1202000.0,0.9952,BB,BB,0.452,True,2025-03-14,0.01,synthetic
+SYN-BS-0203,Synthetic Obligor 0203,Professional Services,US,first_lien,floating,435.0,,0.0,ACT/360,3,2030-09-14,791000.0,791000.0,0.9907,B+,B+,0.427,True,2025-03-14,0.01,synthetic
+SYN-BS-0204,Synthetic Obligor 0204,Diversified Consumer Services,CA,first_lien,floating,410.0,,0.005,ACT/360,3,2030-02-14,754000.0,754000.0,0.9963,B-,B-,0.422,True,2025-03-14,0.01,synthetic
+SYN-BS-0205,Synthetic Obligor 0205,Specialty Retail,CA,first_lien,floating,280.0,,0.0025,ACT/360,3,2029-09-14,1279000.0,1279000.0,0.9854,B,B,0.464,False,2025-03-14,0.01,synthetic
+SYN-BS-0206,Synthetic Obligor 0206,Commercial Services & Supplies,US,first_lien,floating,335.0,,0.005,ACT/360,3,2030-05-14,2272000.0,2272000.0,0.9931,B-,B-,0.444,True,2025-03-14,0.01,synthetic
+SYN-BS-0207,Synthetic Obligor 0207,Electronic Equipment,US,first_lien,floating,435.0,,0.005,ACT/360,3,2032-02-14,1269000.0,1269000.0,0.989,B,B,0.495,False,2025-03-14,0.01,synthetic
+SYN-BS-0208,Synthetic Obligor 0208,"Hotels, Restaurants & Leisure",US,first_lien,floating,420.0,,0.005,ACT/360,3,2029-05-14,1817000.0,1817000.0,0.9912,B+,B+,0.427,False,2025-03-14,0.01,synthetic
+SYN-BS-0209,Synthetic Obligor 0209,Software,US,first_lien,floating,430.0,,0.0,ACT/360,3,2032-03-14,2074000.0,2074000.0,0.9927,B,B,0.411,True,2025-03-14,0.01,synthetic
+SYN-BS-0210,Synthetic Obligor 0210,Insurance,US,first_lien,floating,415.0,,0.0025,ACT/360,3,2031-03-14,2221000.0,2221000.0,0.9995,B-,B-,0.483,False,2025-03-14,0.01,synthetic
+SYN-BS-0211,Synthetic Obligor 0211,Health Care Providers & Services,US,first_lien,floating,385.0,,0.0,ACT/360,3,2029-06-14,841000.0,841000.0,0.9983,B+,B+,0.407,True,2025-03-14,0.01,synthetic
+SYN-BS-0212,Synthetic Obligor 0212,Media,US,first_lien,floating,285.0,,0.0,ACT/360,3,2030-09-14,1972000.0,1972000.0,0.9894,B+,B+,0.435,True,2025-03-14,0.01,synthetic
+SYN-BS-0213,Synthetic Obligor 0213,Software,US,first_lien,floating,365.0,,0.0025,ACT/360,3,2031-07-14,1931000.0,1931000.0,0.992,BB-,BB-,0.42,True,2025-03-14,0.01,synthetic
+SYN-BS-0214,Synthetic Obligor 0214,Diversified Consumer Services,US,first_lien,floating,440.0,,0.005,ACT/360,3,2031-12-14,476000.0,476000.0,0.9999,B-,B-,0.431,True,2025-03-14,0.01,synthetic
+SYN-BS-0215,Synthetic Obligor 0215,Diversified Telecommunication Services,US,first_lien,floating,295.0,,0.0,ACT/360,3,2032-01-14,1004000.0,1004000.0,0.9882,CCC+,CCC+,0.48,False,2025-03-14,0.01,synthetic
+SYN-BS-0216,Synthetic Obligor 0216,Commercial Services & Supplies,US,first_lien,floating,330.0,,0.005,ACT/360,3,2031-05-14,1706000.0,1706000.0,0.9904,B,B,0.494,True,2025-03-14,0.01,synthetic
+SYN-BS-0217,Synthetic Obligor 0217,Aerospace & Defense,US,first_lien,floating,435.0,,0.0,ACT/360,3,2030-12-14,1495000.0,1495000.0,0.9987,BB-,BB-,0.481,True,2025-03-14,0.01,synthetic
+SYN-BS-0218,Synthetic Obligor 0218,Specialty Retail,US,first_lien,floating,435.0,,0.0,ACT/360,3,2030-03-14,2138000.0,2138000.0,0.9941,B,B,0.471,True,2025-03-14,0.01,synthetic
+SYN-BS-0219,Synthetic Obligor 0219,IT Services,US,first_lien,floating,410.0,,0.005,ACT/360,3,2029-08-14,1017000.0,1017000.0,0.9943,B,B,0.451,True,2025-03-14,0.01,synthetic
+SYN-BS-0220,Synthetic Obligor 0220,Diversified Consumer Services,US,first_lien,floating,425.0,,0.0025,ACT/360,3,2031-07-14,1944000.0,1944000.0,0.9999,B,B,0.435,False,2025-03-14,0.01,synthetic
+SYN-BS-0221,Synthetic Obligor 0221,Insurance,US,first_lien,floating,370.0,,0.0,ACT/360,3,2032-01-14,829000.0,829000.0,0.9924,BB-,BB-,0.439,False,2025-03-14,0.01,synthetic
+SYN-BS-0222,Synthetic Obligor 0222,Chemicals,US,first_lien,floating,445.0,,0.0,ACT/360,3,2031-07-14,1097000.0,1097000.0,0.999,B-,B-,0.45,True,2025-03-14,0.01,synthetic
+SYN-BS-0223,Synthetic Obligor 0223,Building Products,US,first_lien,floating,280.0,,0.0025,ACT/360,3,2031-05-14,738000.0,738000.0,0.987,B+,B+,0.423,False,2025-03-14,0.01,synthetic
+SYN-BS-0224,Synthetic Obligor 0224,Software,US,first_lien,floating,435.0,,0.005,ACT/360,3,2029-11-14,584000.0,584000.0,0.9872,BB-,BB-,0.459,False,2025-03-14,0.01,synthetic
+SYN-BS-0225,Synthetic Obligor 0225,Software,US,first_lien,floating,290.0,,0.0025,ACT/360,3,2030-11-14,4533000.0,4533000.0,0.9872,B+,B+,0.48,False,2025-03-14,0.01,synthetic
+SYN-BS-0226,Synthetic Obligor 0226,Professional Services,US,first_lien,floating,345.0,,0.005,ACT/360,3,2031-08-14,477000.0,477000.0,0.9937,BB,BB,0.47,True,2025-03-14,0.01,synthetic
+SYN-BS-0227,Synthetic Obligor 0227,Professional Services,US,first_lien,fixed,,0.0794,,30/360,3,2029-06-14,1557000.0,1557000.0,0.9953,B,B,0.478,True,2025-03-14,0.0,synthetic
+SYN-BS-0228,Synthetic Obligor 0228,Specialty Retail,US,first_lien,floating,335.0,,0.0,ACT/360,3,2031-01-14,1758000.0,1758000.0,0.9919,B,B,0.49,True,2025-03-14,0.01,synthetic
+SYN-BS-0229,Synthetic Obligor 0229,Electronic Equipment,US,first_lien,floating,340.0,,0.005,ACT/360,3,2030-05-14,1198000.0,1198000.0,0.994,B+,B+,0.418,True,2025-03-14,0.01,synthetic
+SYN-BS-0230,Synthetic Obligor 0230,Electronic Equipment,US,first_lien,floating,335.0,,0.0,ACT/360,3,2032-02-14,937000.0,937000.0,0.9929,B+,B+,0.464,True,2025-03-14,0.01,synthetic
+SYN-BS-0231,Synthetic Obligor 0231,Commercial Services & Supplies,US,first_lien,floating,380.0,,0.005,ACT/360,3,2029-09-14,1362000.0,1362000.0,0.9981,B-,B-,0.472,True,2025-03-14,0.01,synthetic
+SYN-BS-0232,Synthetic Obligor 0232,Specialty Retail,US,first_lien,floating,420.0,,0.005,ACT/360,3,2029-08-14,967000.0,967000.0,0.9906,B,B,0.439,True,2025-03-14,0.01,synthetic
+SYN-BS-0233,Synthetic Obligor 0233,Auto Components,US,first_lien,floating,385.0,,0.0,ACT/360,3,2029-08-14,1127000.0,1127000.0,0.9919,B,B,0.426,True,2025-03-14,0.01,synthetic
+SYN-BS-0234,Synthetic Obligor 0234,Containers & Packaging,US,first_lien,floating,365.0,,0.005,ACT/360,3,2031-02-14,1376000.0,1376000.0,0.9972,CCC+,CCC+,0.496,True,2025-03-14,0.01,synthetic
+SYN-BS-0235,Synthetic Obligor 0235,Food Products,US,first_lien,floating,325.0,,0.005,ACT/360,3,2029-09-14,585000.0,585000.0,0.9947,B-,B-,0.498,True,2025-03-14,0.01,synthetic
+SYN-BS-0236,Synthetic Obligor 0236,Diversified Telecommunication Services,US,first_lien,floating,295.0,,0.0,ACT/360,3,2031-12-14,2147000.0,2147000.0,0.9977,BB,BB,0.432,False,2025-03-14,0.01,synthetic
+SYN-BS-0237,Synthetic Obligor 0237,Auto Components,US,first_lien,floating,375.0,,0.0025,ACT/360,3,2030-08-14,872000.0,872000.0,0.9938,B,B,0.401,False,2025-03-14,0.01,synthetic
+SYN-BS-0238,Synthetic Obligor 0238,Insurance,US,first_lien,floating,435.0,,0.005,ACT/360,3,2029-09-14,1250000.0,1250000.0,0.9853,BB,BB,0.45,False,2025-03-14,0.01,synthetic
+SYN-BS-0239,Synthetic Obligor 0239,Software,US,first_lien,floating,315.0,,0.005,ACT/360,3,2030-12-14,994000.0,994000.0,0.9903,B+,B+,0.434,False,2025-03-14,0.01,synthetic
+SYN-BS-0240,Synthetic Obligor 0240,Media,US,first_lien,floating,335.0,,0.0,ACT/360,3,2031-07-14,1183000.0,1183000.0,0.9854,BB,BB,0.422,False,2025-03-14,0.01,synthetic
+SYN-BS-0241,Synthetic Obligor 0241,"Hotels, Restaurants & Leisure",US,first_lien,floating,385.0,,0.0,ACT/360,3,2030-11-14,3019000.0,3019000.0,0.9996,B+,B+,0.418,False,2025-03-14,0.01,synthetic
+SYN-BS-0242,Synthetic Obligor 0242,Health Care Providers & Services,US,first_lien,floating,445.0,,0.0,ACT/360,3,2029-04-14,1144000.0,1144000.0,0.9941,BB,BB,0.467,True,2025-03-14,0.01,synthetic
+SYN-BS-0243,Synthetic Obligor 0243,Commercial Services & Supplies,US,first_lien,floating,395.0,,0.0,ACT/360,3,2032-01-14,967000.0,967000.0,0.9932,CCC+,CCC+,0.458,False,2025-03-14,0.01,synthetic
+SYN-BS-0244,Synthetic Obligor 0244,Food Products,US,first_lien,floating,350.0,,0.0,ACT/360,3,2030-04-14,1064000.0,1064000.0,0.9899,B-,B-,0.419,True,2025-03-14,0.01,synthetic
+SYN-BS-0245,Synthetic Obligor 0245,Health Care Providers & Services,US,first_lien,floating,380.0,,0.005,ACT/360,3,2029-09-14,1384000.0,1384000.0,0.9959,B,B,0.4,False,2025-03-14,0.01,synthetic
+SYN-BS-0246,Synthetic Obligor 0246,"Hotels, Restaurants & Leisure",US,first_lien,floating,425.0,,0.0025,ACT/360,3,2030-01-14,1347000.0,1347000.0,0.9895,B,B,0.447,False,2025-03-14,0.01,synthetic
+SYN-BS-0247,Synthetic Obligor 0247,Software,US,first_lien,floating,380.0,,0.0,ACT/360,3,2031-12-14,1936000.0,1936000.0,0.9875,B-,B-,0.419,False,2025-03-14,0.01,synthetic
+SYN-BS-0248,Synthetic Obligor 0248,Diversified Consumer Services,US,first_lien,floating,405.0,,0.005,ACT/360,3,2031-09-14,1202000.0,1202000.0,0.9973,B+,B+,0.449,False,2025-03-14,0.01,synthetic
+SYN-BS-0249,Synthetic Obligor 0249,Chemicals,US,first_lien,floating,395.0,,0.0025,ACT/360,3,2030-03-14,1749000.0,1749000.0,0.9894,BB-,BB-,0.476,False,2025-03-14,0.01,synthetic
+SYN-BS-0250,Synthetic Obligor 0250,Machinery,US,first_lien,floating,325.0,,0.0025,ACT/360,3,2032-02-14,1207000.0,1207000.0,0.9942,BB-,BB-,0.463,True,2025-03-14,0.01,synthetic
+SYN-BS-0251,Synthetic Obligor 0251,Health Care Providers & Services,US,first_lien,floating,440.0,,0.005,ACT/360,3,2031-06-14,1213000.0,1213000.0,0.9973,B+,B+,0.409,True,2025-03-14,0.01,synthetic
+SYN-BS-0252,Synthetic Obligor 0252,Diversified Consumer Services,US,first_lien,floating,370.0,,0.0,ACT/360,3,2029-09-14,842000.0,842000.0,0.9881,B-,B-,0.499,True,2025-03-14,0.01,synthetic
+SYN-BS-0253,Synthetic Obligor 0253,Software,US,first_lien,floating,350.0,,0.0025,ACT/360,3,2030-05-14,949000.0,949000.0,0.9884,B,B,0.404,True,2025-03-14,0.01,synthetic
+SYN-BS-0254,Synthetic Obligor 0254,Health Care Providers & Services,US,first_lien,floating,400.0,,0.0025,ACT/360,3,2029-07-14,791000.0,791000.0,0.9894,BB,BB,0.482,False,2025-03-14,0.01,synthetic
+SYN-BS-0255,Synthetic Obligor 0255,Electronic Equipment,US,first_lien,floating,390.0,,0.0025,ACT/360,3,2030-08-14,1235000.0,1235000.0,0.9868,CCC+,CCC+,0.456,True,2025-03-14,0.01,synthetic
+SYN-BS-0256,Synthetic Obligor 0256,Containers & Packaging,US,first_lien,floating,385.0,,0.0,ACT/360,3,2031-03-14,593000.0,593000.0,0.9879,BB,BB,0.429,True,2025-03-14,0.01,synthetic
+SYN-BS-0257,Synthetic Obligor 0257,Containers & Packaging,US,first_lien,floating,290.0,,0.0,ACT/360,3,2029-04-14,1116000.0,1116000.0,0.9917,B,B,0.478,True,2025-03-14,0.01,synthetic
+SYN-BS-0258,Synthetic Obligor 0258,Insurance,US,first_lien,floating,355.0,,0.0,ACT/360,3,2032-03-14,1709000.0,1709000.0,0.9942,B,B,0.449,True,2025-03-14,0.01,synthetic
+SYN-BS-0259,Synthetic Obligor 0259,Insurance,CA,first_lien,floating,300.0,,0.005,ACT/360,3,2031-01-14,853000.0,853000.0,0.9863,B,B,0.485,False,2025-03-14,0.01,synthetic
+SYN-BS-0260,Synthetic Obligor 0260,Health Care Providers & Services,US,first_lien,floating,375.0,,0.005,ACT/360,3,2029-08-14,2400000.0,2400000.0,0.9943,B-,B-,0.402,False,2025-03-14,0.01,synthetic

@@ -26,6 +26,22 @@ class UnverifiedTermError(CLOModelerError):
     """
 
 
+class MissingAssumptionError(CLOModelerError):
+    """A scenario assumption required by a calculation has not been chosen.
+
+    Scenario assumptions are analyst choices (docs/ASSUMPTIONS.md); they are
+    never defaulted silently.
+    """
+
+
+class UnsupportedContractualFeatureError(CLOModelerError):
+    """A contractual provision is known to exist but is not modeled.
+
+    Raised instead of approximating an unverified or unsupported clause in a
+    transaction-specific run.
+    """
+
+
 class StateIntegrityError(CLOModelerError):
     """Mutable transaction state violates a structural invariant (e.g. duplicate IDs)."""
 
@@ -85,8 +101,10 @@ __all__ = [
     "ConfigurationError",
     "DataExtractionError",
     "FinancialLogicNotImplementedError",
+    "MissingAssumptionError",
     "ReconciliationError",
     "StateIntegrityError",
+    "UnsupportedContractualFeatureError",
     "UnverifiedTermError",
     "not_implemented",
 ]

@@ -1,0 +1,14 @@
+# SEVERE COMBINED CREDIT STRESS — analytical assumption, not an agency stress.
+# 12% CDR in periods 5-12 (years 2-3), 4% thereafter; 35% recovery, 12-month lag;
+# 10% annual CCC migration; depressed CCC / defaulted prices.
+schema_version: 2
+extends: base.yaml
+name: severe_combined
+description: Severe credit stress — 12% CDR in years 2-3, 35% recovery (12m lag), 10% CCC migration.
+cdr: 0.04
+cdr_vector: [0.02, 0.02, 0.02, 0.02, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.04]
+recovery_rate: 0.35
+recovery_lag_months: 12
+ccc_migration_rate: 0.10
+pricing: {performing_price: 0.95, ccc_price: 0.60, defaulted_price: 0.30, liquidation_price: 0.95}
+tags: [stress, credit, combined]

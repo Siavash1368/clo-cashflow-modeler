@@ -2,25 +2,11 @@
 
 | Folder | Purpose | Marker |
 |---|---|---|
-| `unit/` | Single components; infrastructure checks today | `infrastructure`, `financial` |
-| `integration/` | Several components together (engine) | `integration` |
-| `regression/` | Comparison with stored, *sourced* baselines (trustee reports) | `regression` |
-| `fixtures/` | Small test inputs. Synthetic data must be labelled synthetic. | — |
+| `benchmarks/` | 13 independent hand-calculated benchmarks (expected values derived in docstrings) | `financial` |
+| `unit/` | Components, configuration, extraction, analytics, repository assets | `financial`, `infrastructure` |
+| `integration/` | Full MFIC and illustrative runs from configuration files | `integration` |
+| `regression/` | Trustee-report regression — skipped: no public trustee report | `regression` |
 
-## Infrastructure verification vs. model validation
-
-* **Infrastructure tests** (passing today) prove the repository works: the package
-  imports, configs parse safely, objects enforce structural invariants, and every
-  unimplemented financial method raises `FinancialLogicNotImplementedError`.
-  They say **nothing** about financial correctness.
-* **Model validation** tests (`financial`, `integration`, `regression`) compare
-  computed cash flows with independently derived expectations or trustee data.
-  They are currently **skipped** with an explicit reason; none passes vacuously.
-
-Run:
-
-```powershell
-python -m pytest                       # everything, skipped reasons shown (-ra)
-python -m pytest -m infrastructure     # plumbing only
-python -m pytest --cov=clo_modeler --cov-report=term-missing
-```
+`conftest.py` defines a tiny synthetic deal (A 80m, B 10m deferrable, SUB 15m) whose results can be
+computed by hand. Infrastructure tests prove the repository works; financial tests compare with
+independent expectations. Neither is proof of agreement with a third-party model.

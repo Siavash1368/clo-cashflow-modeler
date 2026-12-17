@@ -48,6 +48,19 @@ reports/**
 !reports/**/
 !reports/**/.gitkeep
 !reports/README.md
+# Representative, reproducible outputs are tracked (regenerate: python -m clo_modeler demo)
+!reports/figures/**/*.png
+!reports/scenarios/**/*.md
+!reports/scenarios/**/*.html
+!reports/scenarios/**/*.csv
+!reports/cashflows/*__base__periods.csv
+!reports/cashflows/*__base__tranches.csv
+!reports/cashflows/*__base__waterfall_trace.csv
+!reports/cashflows/*__severe_combined__periods.csv
+!reports/cashflows/*__severe_combined__tranches.csv
+!reports/compliance/*__base__coverage.csv
+!reports/compliance/*__severe_combined__coverage.csv
+!reports/reconciliation/*__base__validation.csv
 
 # ---- OS / editor
 .DS_Store
@@ -55,3 +68,12 @@ Thumbs.db
 desktop.ini
 .vscode/*.log
 .idea/
+
+# ---- Local PowerShell module cache created in the project folder
+Microsoft/
+
+# ---- Derived duplicates of committed CSV tapes
+data/synthetic/*.parquet
+
+# ---- Personal interview preparation (kept local; remove this line to publish)
+docs/INTERVIEW_WALKTHROUGH.md

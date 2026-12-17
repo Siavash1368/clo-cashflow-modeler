@@ -1,0 +1,38 @@
+# BASE CASE — analytical assumptions (NOT historical data, NOT an agency stress).
+# Rationale for each value: docs/ASSUMPTIONS.md (A-007, A-020..A-024).
+# Rates are annual decimals. Schema: clo_modeler.data.config.ScenarioConfig.
+schema_version: 2
+name: base
+description: Base case — 15% CPR, 2% CDR, 60% recovery with a 6-month lag, flat 3.75% 3M Term SOFR.
+status: assumption
+cpr: 0.15
+cdr: 0.02
+recovery_rate: 0.60
+recovery_lag_months: 6
+reference_rate:
+  type: flat
+  level: 0.0375        # illustrative 3M Term SOFR level, not a market forward curve
+reinvestment:
+  price: 0.99
+  spread_bps: 450
+  term_years: 5.0
+  floor: 0.0075
+  rating: B
+  recovery_rate: 0.50
+pricing:
+  performing_price: 0.98
+  ccc_price: 0.70
+  defaulted_price: 0.45
+  liquidation_price: 0.98
+expenses:
+  admin_expenses_annual: 300000
+  taxes_per_period: 0
+lifecycle:
+  accelerate_on_eod: true
+  manager_reinvests: true
+ccc_migration_rate: 0.02
+default_mode: deterministic
+seed: 20250224
+tags: [base]
+notes:
+  - Deterministic expected-value defaults applied loan by loan.
