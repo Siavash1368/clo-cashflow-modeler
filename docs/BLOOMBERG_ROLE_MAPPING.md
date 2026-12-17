@@ -1,18 +1,23 @@
-# Role mapping — Senior Data Management Professional, Cashflow Modeler (Securitized Products)
+# Capability mapping — Senior Data Management Professional, Cashflow Modeler (Securitized Products)
 
-Independent educational project; not affiliated with Bloomberg. "Completed" means
-implemented **and** validated. As of initialization, nothing financial is completed.
+This maps capabilities demonstrated by a **personal, independent project** to responsibilities
+typical of a securitized-products cash flow modeling and data management role. It is not
+affiliated with Bloomberg, does not reproduce any proprietary system, and is not evidence of
+employment or transaction execution experience. The project was built with substantial AI
+assistance; the evidence column points to inspectable artefacts.
 
-| Responsibility | Planned functionality | Completed implementation | Evidence location |
-|---|---|---|---|
-| CLO transaction reverse engineering | Read the MFIC Bethesda CLO 2 indenture; transcribe terms, tests and priorities with section references | Template only | docs/TRANSACTION_SPECIFICATION.md, notebooks/B01 |
-| Python-based cash flow modeling | OO model: loans, pool, tranches, coverage tests, waterfalls, reinvestment, engine | Interfaces only | src/clo_modeler/, docs/METHOD_REGISTRY.md |
-| Model maintenance | Terms/state/scenario separation; config-driven deals; changelog; registry | Structure in place | docs/ARCHITECTURE.md, CHANGELOG.md |
-| Automated document extraction | EDGAR retrieval, HTML parsing, regex defined-term extraction, optional AI assist (never sole source) | Fetch script; parser interfaces | scripts/fetch_sec_documents.py, clo_modeler.extraction |
-| Financial data management | Source register, provenance labels, versioned snapshots, loan tape loader | Source register; provenance types; config schemas | docs/SOURCE_REGISTER.md, clo_modeler.data |
-| Monthly projections | Re-run projections on each new trustee report via snapshots + scenarios | Not started | clo_modeler.engine, clo_modeler.analytics |
-| Validation and debugging | Accounting invariants, contractual validator, trustee reconciliation, first-difference analysis, waterfall trace | Placeholder-guard tests only | docs/VALIDATION_FRAMEWORK.md, clo_modeler.validation |
-| Data quality | Loader validation rules, schema validation, unit conventions | Config schema validation | clo_modeler.data.config, docs/DATA_DICTIONARY.md |
-| Technical communication | Architecture/class/method docs, labs, learning log, notebooks | Documentation set | docs/, labs/, notebooks/ |
+| Responsibility | Demonstrated capability | Evidence |
+|---|---|---|
+| Legal document interpretation | Read the MFIC Bethesda CLO 2 indenture; 84 contractual values transcribed with section references; definitions such as Adjusted Collateral Principal Amount, CCC Excess, Interest Coverage Ratio implemented as written; 19 unmodeled provisions listed with treatment | `docs/TRANSACTION_SPECIFICATION.md`, `configs/deals/mfic_bethesda_clo_2.yaml`, notebook B01 |
+| Python cash flow modeling | Object model for loans, pool, tranches, accounts, coverage tests, waterfalls, reinvestment and lifecycle; `engine.step(state, terms, scenario)` | `src/clo_modeler/`, notebook B04, labs L02–L10 |
+| CLO waterfall development | All §11.1 interest (18), principal (21) and enforcement (18) clauses as data with conditions, pro-forma coverage cures through the Note Payment Sequence, controlling-class logic, deferral | `waterfall/`, `coverage/calculator.py`, `tests/benchmarks/` |
+| Financial data extraction | HTML parsing, defined-term splitting, typed regex extraction, table parsing; 31/32 terms match the verified config, 1 flagged ambiguous; optional grounded AI path | `extraction/`, notebook B02, `data/reference/` |
+| Structured data management | Provenance on every value (verified / unverified / proxy / synthetic / assumption); Pydantic schemas; loan-tape loader with validation; CSV/Parquet outputs; data dictionary | `data/`, `core/provenance.py`, `docs/DATA_DICTIONARY.md` |
+| Model maintenance | Immutable versioned terms with `amend()` history; config-driven deals; changelog; method registry; implementation status | `core/terms.py`, `docs/METHOD_REGISTRY.md`, `CHANGELOG.md` |
+| Transaction snapshot updates | Hash-versioned snapshots, field-level diffs, applying a new report to the state without changing contractual terms, projection continuing from it | `data/snapshot.py`, tests |
+| Periodic cash flow projections | Ten-scenario runs for two deals; tranche cash flows, balances, coverage evolution, WAL/IRR/DM | `analytics/`, notebook B06, `reports/` |
+| Quality assurance | 271 tests incl. 13 hand-calculated benchmarks; per-period invariants; contractual-behaviour checks; lint and strict typing in CI | `tests/`, `.github/workflows/ci.yml`, notebook B05 |
+| Financial reconciliation | Generic reconciliation engine (alignment, tolerances, first-difference); external balance check against sponsor filings; explicit statement that trustee reconciliation is impossible without data | `validation/reconciliation.py`, `docs/VALIDATION_FRAMEWORK.md` |
+| Automation | CLI (`run`, `demo`, `validate`, `extract`), notebook builder/executor, SEC retrieval script, CI | `cli.py`, `scripts/` |
 
-Explicitly out of scope: credit rating assignment.
+Out of scope: credit rating assignment; proprietary agency models; production deployment.
